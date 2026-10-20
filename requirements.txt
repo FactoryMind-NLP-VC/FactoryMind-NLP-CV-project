@@ -1,11 +1,8 @@
-<<<<<<< HEAD
 pytest
 numpy
 pandas
 flask
-pandas
 scikit-learn
-numpy
 scipy
 matplotlib
 seaborn
@@ -14,4 +11,3 @@ scikit-image
 transformers
 torch
 nltk
->>>>>>> 88bbfbe (Person 1: ingestion, cleaning and data quality report)
