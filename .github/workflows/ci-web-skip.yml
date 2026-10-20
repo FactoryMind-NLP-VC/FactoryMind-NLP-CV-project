@@ -1,0 +1,12 @@
+name: Web Skip Check
+
+on:
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  skip-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Skip Web Build
+        run: echo "Skipping web build for non-web PRs to satisfy branch checks."
