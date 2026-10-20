@@ -193,9 +193,15 @@ def main():
         datasets.append(nhtsa_dir / fname)
     analyses = []
     for p in datasets:
+        if not p.is_file():
+            print(f"Skipping {p.name} (not found on disk) …")
+            continue
         print(f"Analyzing {p} …")
         analyses.append(analyze_csv(p))
-    generate_report(analyses)
+    if analyses:
+        generate_report(analyses)
+    else:
+        print("[WARN] No datasets found to analyze.")
 
 if __name__ == "__main__":
     main()

@@ -219,6 +219,7 @@ __marimo__/
 # Added by Person 1 – raw and processed data directories
 data/raw/
 data/processed/
+datasets/
 
 # Ensure virtual environment directories are ignored
 venv/

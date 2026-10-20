@@ -1,20 +1,22 @@
 # FactoryMind – Data‑Quality Validation Report
 
-Generated on 2026-10-21 00:36:41
+Generated on 2026-10-21 02:30:50
 
-## Dataset: `C:\Users\Administrator\Desktop\FactoryMind-NLP-CV-project\data\raw\ai4i_2020\predictive_maintenance.csv`
+## Dataset: `D:\4th year-semster1\FactoryMind\FactoryMind-NLP-CV-project\data\raw\ai4i_2020\predictive_maintenance.csv`
 
 **Rows:** 10000  
-**Columns:** 12  
+**Columns:** 14  
 
 | Column | dtype | Missing | % Missing | Blank strings | % Blank |
 |--------|-------|---------|----------|---------------|---------|
+| UDI | int64 | 0 | 0.00% | 0 | 0% |
+| Product ID | str | 0 | 0.00% | 0 | 0% |
 | Type | str | 0 | 0.00% | 0 | 0% |
-| Air temperature | float64 | 0 | 0.00% | 0 | 0% |
-| Process temperature | float64 | 0 | 0.00% | 0 | 0% |
-| Rotational speed | int64 | 0 | 0.00% | 0 | 0% |
-| Torque | float64 | 0 | 0.00% | 0 | 0% |
-| Tool wear | int64 | 0 | 0.00% | 0 | 0% |
+| Air temperature [K] | float64 | 0 | 0.00% | 0 | 0% |
+| Process temperature [K] | float64 | 0 | 0.00% | 0 | 0% |
+| Rotational speed [rpm] | int64 | 0 | 0.00% | 0 | 0% |
+| Torque [Nm] | float64 | 0 | 0.00% | 0 | 0% |
+| Tool wear [min] | int64 | 0 | 0.00% | 0 | 0% |
 | Machine failure | int64 | 0 | 0.00% | 0 | 0% |
 | TWF | int64 | 0 | 0.00% | 0 | 0% |
 | HDF | int64 | 0 | 0.00% | 0 | 0% |
@@ -29,7 +31,7 @@ Generated on 2026-10-21 00:36:41
 
 ---
 
-## Dataset: `C:\Users\Administrator\Desktop\FactoryMind-NLP-CV-project\data\raw\secom\uci-secom.csv`
+## Dataset: `D:\4th year-semster1\FactoryMind\FactoryMind-NLP-CV-project\data\raw\secom\uci-secom.csv`
 
 **Rows:** 1567  
 **Columns:** 592  
@@ -670,155 +672,100 @@ Generated on 2026-10-21 00:36:41
 
 ---
 
-## Dataset: `C:\Users\Administrator\Desktop\FactoryMind-NLP-CV-project\data\raw\nhtsa\complaints.csv`
+## Dataset: `D:\4th year-semster1\FactoryMind\FactoryMind-NLP-CV-project\data\raw\nhtsa\complaints.csv`
 
-**Rows:** 289809  
-**Columns:** 15  
+**Rows:** 1000  
+**Columns:** 56  
 
 | Column | dtype | Missing | % Missing | Blank strings | % Blank |
 |--------|-------|---------|----------|---------------|---------|
-| odiNumber | int64 | 0 | 0.00% | 0 | 0% |
-| manufacturer | str | 2 | 0.00% | 0 | 0% |
-| crash | bool | 0 | 0.00% | 0 | 0% |
-| fire | bool | 0 | 0.00% | 0 | 0% |
-| numberOfInjuries | int64 | 0 | 0.00% | 0 | 0% |
-| numberOfDeaths | int64 | 0 | 0.00% | 0 | 0% |
-| dateOfIncident | str | 0 | 0.00% | 0 | 0% |
-| dateComplaintFiled | str | 0 | 0.00% | 0 | 0% |
-| vin | str | 5465 | 1.89% | 0 | 0% |
-| components | str | 1 | 0.00% | 0 | 0% |
-| summary | str | 13 | 0.00% | 0 | 0% |
-| products | str | 0 | 0.00% | 0 | 0% |
+| cmplid | int64 | 0 | 0.00% | 0 | 0% |
+| odino | int64 | 0 | 0.00% | 0 | 0% |
+| mfr_name | str | 0 | 0.00% | 0 | 0% |
 | make | str | 0 | 0.00% | 0 | 0% |
 | model | str | 0 | 0.00% | 0 | 0% |
-| modelYear | int64 | 0 | 0.00% | 0 | 0% |
-
-**Exact duplicate rows:** 0 (detected with full‑set hash (exact))
-
-**Inferred target column:** (none identified)
-**Inferred identifier column(s):** odiNumber, numberOfInjuries
-
----
-
-## Dataset: `C:\Users\Administrator\Desktop\FactoryMind-NLP-CV-project\data\raw\nhtsa\investigations.csv`
-
-**Rows:** 154439  
-**Columns:** 11  
-
-| Column | dtype | Missing | % Missing | Blank strings | % Blank |
-|--------|-------|---------|----------|---------------|---------|
-| NHTSA ACTION NUMBER | str | 0 | 0.00% | 0 | 0% |
-| MAKE | str | 1358 | 0.88% | 0 | 0% |
-| MODEL | str | 1358 | 0.88% | 0 | 0% |
-| YEAR | float64 | 1358 | 0.88% | 0 | 0% |
-| COMPNAME | str | 1363 | 0.88% | 0 | 0% |
-| MFR_NAME | str | 1358 | 0.88% | 0 | 0% |
-| ODATE | float64 | 157 | 0.10% | 0 | 0% |
-| CDATE | float64 | 75661 | 48.99% | 0 | 0% |
-| CAMPNO | str | 28678 | 18.57% | 0 | 0% |
-| SUBJECT | str | 0 | 0.00% | 0 | 0% |
-| SUMMARY | str | 556 | 0.36% | 0 | 0% |
-
-**Exact duplicate rows:** 0 (detected with full‑set hash (exact))
-
-**Inferred target column:** (none identified)
-**Inferred identifier column(s):** NHTSA ACTION NUMBER
-
-**Data‑quality warnings:**
-- Column `CDATE` has >30% missing values (49%).
-
----
-
-## Dataset: `C:\Users\Administrator\Desktop\FactoryMind-NLP-CV-project\data\raw\nhtsa\ratings.csv`
-
-**Rows:** 2640  
-**Columns:** 25  
-
-| Column | dtype | Missing | % Missing | Blank strings | % Blank |
-|--------|-------|---------|----------|---------------|---------|
-| OverallRating | str | 0 | 0.00% | 0 | 0% |
-| OverallFrontCrashRating | str | 0 | 0.00% | 0 | 0% |
-| FrontCrashDriversideRating | str | 0 | 0.00% | 0 | 0% |
-| FrontCrashPassengersideRating | str | 0 | 0.00% | 0 | 0% |
-| OverallSideCrashRating | str | 0 | 0.00% | 0 | 0% |
-| SideCrashDriversideRating | str | 0 | 0.00% | 0 | 0% |
-| SideCrashPassengersideRating | str | 0 | 0.00% | 0 | 0% |
-| combinedSideBarrierAndPoleRating-Front | str | 0 | 0.00% | 0 | 0% |
-| combinedSideBarrierAndPoleRating-Rear | str | 0 | 0.00% | 0 | 0% |
-| sideBarrierRating-Overall | str | 0 | 0.00% | 0 | 0% |
-| RolloverRating | str | 0 | 0.00% | 0 | 0% |
-| RolloverRating2 | str | 0 | 0.00% | 0 | 0% |
-| RolloverPossibility | float64 | 0 | 0.00% | 0 | 0% |
-| RolloverPossibility2 | float64 | 0 | 0.00% | 0 | 0% |
-| dynamicTipResult | str | 0 | 0.00% | 0 | 0% |
-| SidePoleCrashRating | str | 0 | 0.00% | 0 | 0% |
-| NHTSAElectronicStabilityControl | str | 0 | 0.00% | 0 | 0% |
-| NHTSAForwardCollisionWarning | str | 0 | 0.00% | 0 | 0% |
-| NHTSALaneDepartureWarning | str | 0 | 0.00% | 0 | 0% |
-| ModelYear | int64 | 0 | 0.00% | 0 | 0% |
-| Make | str | 0 | 0.00% | 0 | 0% |
-| Model | str | 0 | 0.00% | 0 | 0% |
-| VehicleDescription | str | 0 | 0.00% | 0 | 0% |
-| VehicleId | int64 | 0 | 0.00% | 0 | 0% |
-| rating_updated_on | str | 0 | 0.00% | 0 | 0% |
+| model_year | int64 | 0 | 0.00% | 0 | 0% |
+| crash | int64 | 0 | 0.00% | 0 | 0% |
+| fail_date | str | 49 | 4.90% | 0 | 0% |
+| fire | int64 | 0 | 0.00% | 0 | 0% |
+| injured | int64 | 0 | 0.00% | 0 | 0% |
+| deaths | int64 | 0 | 0.00% | 0 | 0% |
+| comp_desc | str | 1 | 0.10% | 0 | 0% |
+| city | str | 0 | 0.00% | 0 | 0% |
+| state | str | 0 | 0.00% | 0 | 0% |
+| date_added | str | 0 | 0.00% | 0 | 0% |
+| date_updated | str | 0 | 0.00% | 0 | 0% |
+| miles | float64 | 506 | 50.60% | 0 | 0% |
+| occurrences | float64 | 570 | 57.00% | 0 | 0% |
+| complaint_desc | str | 0 | 0.00% | 0 | 0% |
+| cmpl_type | str | 0 | 0.00% | 0 | 0% |
+| police_rpt | int64 | 0 | 0.00% | 0 | 0% |
+| purch_date | str | 841 | 84.10% | 0 | 0% |
+| orig_owner | float64 | 33 | 3.30% | 0 | 0% |
+| anti_brakes | float64 | 33 | 3.30% | 0 | 0% |
+| cruise_ctrl | float64 | 33 | 3.30% | 0 | 0% |
+| num_cyls | float64 | 805 | 80.50% | 0 | 0% |
+| drive_train | str | 772 | 77.20% | 0 | 0% |
+| fuel_sys | str | 854 | 85.40% | 0 | 0% |
+| eng_type | str | 741 | 74.10% | 0 | 0% |
+| climate_ctrl | float64 | 1000 | 100.00% | 0 | 0% |
+| nad | float64 | 485 | 48.50% | 0 | 0% |
+| ntsb | float64 | 1000 | 100.00% | 0 | 0% |
+| ext_34 | str | 992 | 99.20% | 0 | 0% |
+| ext_35 | str | 992 | 99.20% | 0 | 0% |
+| ext_36 | str | 992 | 99.20% | 0 | 0% |
+| ext_37 | str | 994 | 99.40% | 0 | 0% |
+| ext_38 | float64 | 997 | 99.70% | 0 | 0% |
+| ext_39 | str | 997 | 99.70% | 0 | 0% |
+| ext_40 | str | 997 | 99.70% | 0 | 0% |
+| ext_41 | str | 893 | 89.30% | 0 | 0% |
+| ext_42 | str | 990 | 99.00% | 0 | 0% |
+| ext_43 | str | 911 | 91.10% | 0 | 0% |
+| ext_44 | str | 912 | 91.20% | 0 | 0% |
+| ext_45 | str | 935 | 93.50% | 0 | 0% |
+| ext_46 | str | 0 | 0.00% | 0 | 0% |
+| ext_47 | str | 979 | 97.90% | 0 | 0% |
+| ext_48 | str | 0 | 0.00% | 0 | 0% |
+| ext_49 | str | 33 | 3.30% | 0 | 0% |
+| comp_system | str | 1 | 0.10% | 0 | 0% |
+| comp_component | str | 678 | 67.80% | 0 | 0% |
+| comp_part | str | 873 | 87.30% | 0 | 0% |
+| fail_year | float64 | 49 | 4.90% | 0 | 0% |
+| add_year | int64 | 0 | 0.00% | 0 | 0% |
+| summary | str | 0 | 0.00% | 0 | 0% |
+| components | str | 1 | 0.10% | 0 | 0% |
+| text | str | 0 | 0.00% | 0 | 0% |
 
 **Exact duplicate rows:** 0 (detected with full‑set hash (exact))
 
 **Inferred target column:** (none identified)
 **Inferred identifier column(s):** (none identified)
 
----
-
-## Dataset: `C:\Users\Administrator\Desktop\FactoryMind-NLP-CV-project\data\raw\nhtsa\recalls.csv`
-
-**Rows:** 33551  
-**Columns:** 15  
-
-| Column | dtype | Missing | % Missing | Blank strings | % Blank |
-|--------|-------|---------|----------|---------------|---------|
-| Manufacturer | str | 0 | 0.00% | 0 | 0.00% |
-| NHTSACampaignNumber | str | 0 | 0.00% | 0 | 0.00% |
-| parkIt | object | 152 | 0.45% | 0 | 0.00% |
-| parkOutSide | object | 152 | 0.45% | 0 | 0.00% |
-| ReportReceivedDate | str | 0 | 0.00% | 0 | 0.00% |
-| Component | str | 0 | 0.00% | 0 | 0.00% |
-| Summary | str | 0 | 0.00% | 0 | 0.00% |
-| Consequence | str | 0 | 0.00% | 0 | 0.00% |
-| Remedy | str | 0 | 0.00% | 0 | 0.00% |
-| Notes | str | 3892 | 11.60% | 0 | 0.00% |
-| ModelYear | int64 | 0 | 0.00% | 0 | 0.00% |
-| Make | str | 0 | 0.00% | 0 | 0.00% |
-| Model | str | 0 | 0.00% | 0 | 0.00% |
-| NHTSAActionNumber | str | 32695 | 97.45% | 0 | 0.00% |
-| overTheAirUpdate | object | 247 | 0.74% | 0 | 0.00% |
-
-**Exact duplicate rows:** 0 (detected with full‑set hash (exact))
-
-**Inferred target column:** (none identified)
-**Inferred identifier column(s):** NHTSACampaignNumber, NHTSAActionNumber
-
 **Data‑quality warnings:**
-- Column `parkIt` is object type but appears numeric (100% of sample).
-- Column `parkOutSide` is object type but appears numeric (100% of sample).
-- Column `NHTSAActionNumber` has >30% missing values (97%).
-- Column `overTheAirUpdate` is object type but appears numeric (100% of sample).
-
----
-
-## Dataset: `C:\Users\Administrator\Desktop\FactoryMind-NLP-CV-project\data\raw\nhtsa\car_models.csv`
-
-**Rows:** 6708  
-**Columns:** 3  
-
-| Column | dtype | Missing | % Missing | Blank strings | % Blank |
-|--------|-------|---------|----------|---------------|---------|
-| modelYear | int64 | 0 | 0.00% | 0 | 0% |
-| make | str | 0 | 0.00% | 0 | 0% |
-| model | str | 0 | 0.00% | 0 | 0% |
-
-**Exact duplicate rows:** 0 (detected with full‑set hash (exact))
-
-**Inferred target column:** (none identified)
-**Inferred identifier column(s):** (none identified)
+- Column `miles` has >30% missing values (51%).
+- Column `occurrences` has >30% missing values (57%).
+- Column `purch_date` has >30% missing values (84%).
+- Column `num_cyls` has >30% missing values (80%).
+- Column `drive_train` has >30% missing values (77%).
+- Column `fuel_sys` has >30% missing values (85%).
+- Column `eng_type` has >30% missing values (74%).
+- Column `climate_ctrl` has >30% missing values (100%).
+- Column `nad` has >30% missing values (48%).
+- Column `ntsb` has >30% missing values (100%).
+- Column `ext_34` has >30% missing values (99%).
+- Column `ext_35` has >30% missing values (99%).
+- Column `ext_36` has >30% missing values (99%).
+- Column `ext_37` has >30% missing values (99%).
+- Column `ext_38` has >30% missing values (100%).
+- Column `ext_39` has >30% missing values (100%).
+- Column `ext_40` has >30% missing values (100%).
+- Column `ext_41` has >30% missing values (89%).
+- Column `ext_42` has >30% missing values (99%).
+- Column `ext_43` has >30% missing values (91%).
+- Column `ext_44` has >30% missing values (91%).
+- Column `ext_45` has >30% missing values (94%).
+- Column `ext_47` has >30% missing values (98%).
+- Column `comp_component` has >30% missing values (68%).
+- Column `comp_part` has >30% missing values (87%).
 
 ---
