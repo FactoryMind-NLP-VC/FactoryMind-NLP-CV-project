@@ -1,0 +1,1 @@
+# FactoryMind-NLP-CV-project
