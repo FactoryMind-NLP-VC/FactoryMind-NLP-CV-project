@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 pytest
 numpy
 pandas
@@ -12,3 +13,5 @@ opencv-python
 scikit-image
 transformers
 torch
+nltk
+>>>>>>> 88bbfbe (Person 1: ingestion, cleaning and data quality report)
