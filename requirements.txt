@@ -1,0 +1,14 @@
+pytest
+numpy
+pandas
+flask
+pandas
+scikit-learn
+numpy
+scipy
+matplotlib
+seaborn
+opencv-python
+scikit-image
+transformers
+torch
