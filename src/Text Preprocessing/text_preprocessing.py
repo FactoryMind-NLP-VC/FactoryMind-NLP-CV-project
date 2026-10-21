@@ -6,7 +6,7 @@ Output: data/processed/nhtsa_tokens.pkl           -> hand-off to Person 3 (lemma
         data/processed/nhtsa_tokens.csv           -> human-readable copy
 
 Usage:
-    python person2_text_preprocessing.py --input data/raw/nhtsa_complaints.csv --text-col CDESCR
+    python text_preprocessing.py --input data/raw/nhtsa_complaints.csv --text-col CDESCR
 """
 import argparse
 import re
@@ -14,12 +14,14 @@ from pathlib import Path
 
 import nltk
 import pandas as pd
-from nltk.corpus import stopwords
+from nltk import pos_tag
+from nltk.corpus import stopwords, wordnet
 from nltk.stem import WordNetLemmatizer
 from nltk.tokenize import word_tokenize
 
 # ---------- NLTK resources (run once) ----------
-for pkg in ["punkt", "punkt_tab", "stopwords", "wordnet", "omw-1.4"]:
+for pkg in ["punkt", "punkt_tab", "stopwords", "wordnet", "omw-1.4",
+            "averaged_perceptron_tagger_eng"]:
     nltk.download(pkg, quiet=True)
 
 STOP_WORDS = set(stopwords.words("english"))
@@ -62,9 +64,21 @@ def remove_stopwords(tokens):
     return [t for t in tokens if t not in STOP_WORDS]
 
 
-# ---------- Step 6: lemmatize ----------
+# ---------- Step 6: lemmatize (POS-aware) ----------
+def get_wordnet_pos(tag):
+    """Convert an NLTK POS tag (Penn Treebank) to a WordNet POS."""
+    if tag.startswith("V"):
+        return wordnet.VERB
+    if tag.startswith("J"):
+        return wordnet.ADJ
+    if tag.startswith("R"):
+        return wordnet.ADV
+    return wordnet.NOUN
+
+
 def lemmatize(tokens):
-    return [LEMMATIZER.lemmatize(t) for t in tokens]
+    tagged = pos_tag(tokens)                  # [(word, tag), ...]
+    return [LEMMATIZER.lemmatize(t, get_wordnet_pos(tag)) for t, tag in tagged]
 
 
 def run_pipeline(df):
@@ -81,7 +95,7 @@ def run_pipeline(df):
     print("[Step 5] Stop words removed")
 
     df["tokens_lemma"] = df["tokens_nostop"].apply(lemmatize)
-    print("[Step 6] Lemmatized with WordNetLemmatizer")
+    print("[Step 6] Lemmatized with WordNetLemmatizer (POS-aware)")
     return df
 
 
