@@ -11,3 +11,5 @@ scikit-image
 transformers
 torch
 nltk
+tensorflow
+reportlab

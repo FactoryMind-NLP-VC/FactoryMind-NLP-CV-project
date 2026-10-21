@@ -31,7 +31,7 @@ def median_impute(df: pd.DataFrame, cols: list[str]) -> pd.DataFrame:
     """Impute missing values in *cols* with the column median (numeric only)."""
     for c in cols:
         median = df[c].median(skipna=True)
-        df[c].fillna(median, inplace=True)
+        df[c] = df[c].fillna(median)
     return df
 
 def main(write: bool = False, overwrite: bool = False) -> None:
