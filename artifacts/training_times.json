@@ -1,0 +1,5 @@
+{
+  "rnn_train_time_sec": 52.76,
+  "lstm_train_time_sec": 42.16,
+  "gru_train_time_sec": 240.94
+}
