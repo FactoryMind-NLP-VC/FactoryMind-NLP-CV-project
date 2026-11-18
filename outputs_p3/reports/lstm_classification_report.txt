@@ -1,12 +1,12 @@
-                      precision    recall  f1-score   support
+              precision    recall  f1-score   support
 
-             Anxiety     0.1846    0.3077    0.2308        39
-             Bipolar     0.1404    0.7273    0.2353        33
-          Depression     0.2500    0.0125    0.0238        80
-              Normal     0.5000    0.0889    0.1509        45
-Personality disorder     0.0000    0.0000    0.0000        14
-              Stress     0.0000    0.0000    0.0000        39
+          C0     1.0000    1.0000    1.0000        80
+          C1     1.0000    1.0000    1.0000        80
+          C2     1.0000    1.0000    1.0000        80
+          C3     1.0000    1.0000    1.0000        80
+          C4     1.0000    1.0000    1.0000        80
+          C5     1.0000    1.0000    1.0000        80
 
-            accuracy                         0.1640       250
-           macro avg     0.1792    0.1894    0.1068       250
-        weighted avg     0.2173    0.1640    0.1018       250
+    accuracy                         1.0000       480
+   macro avg     1.0000    1.0000    1.0000       480
+weighted avg     1.0000    1.0000    1.0000       480
