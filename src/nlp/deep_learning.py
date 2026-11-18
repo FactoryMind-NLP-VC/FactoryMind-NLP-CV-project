@@ -222,6 +222,7 @@ def train_single_model(
     criterion: nn.Module,
     device: torch.device,
     artifacts_dir: Path = ARTIFACTS_DIR,
+    models_dir: Path = MODELS_DIR,
     lr: float = 1e-3,
     max_epochs: int = 15,
     patience: int = 3,
@@ -241,9 +242,11 @@ def train_single_model(
         "val_acc": [],
     }
 
-    # Save to both requested paths (e.g. artifacts/rnn_model.pt and rnn_best.pt)
+    # Save checkpoints to both artifacts/ and models/
     primary_ckpt_path = artifacts_dir / f"{model_name}_model.pt"
     alias_ckpt_path = artifacts_dir / f"{model_name}_best.pt"
+    models_ckpt_path = models_dir / f"{model_name}_model.pt"
+    models_dir.mkdir(parents=True, exist_ok=True)
 
     print(f"\n>>> Training {model_name.upper()} (max_epochs={max_epochs}, patience={patience})")
     start_time = time.perf_counter()
@@ -305,6 +308,7 @@ def train_single_model(
             patience_counter = 0
             torch.save(model.state_dict(), primary_ckpt_path)
             torch.save(model.state_dict(), alias_ckpt_path)
+            torch.save(model.state_dict(), models_ckpt_path)
         else:
             patience_counter += 1
             if patience_counter >= patience:
