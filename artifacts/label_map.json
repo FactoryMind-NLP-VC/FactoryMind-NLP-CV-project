@@ -1,8 +1,8 @@
 {
-  "Anxiety": 0,
-  "Bipolar": 1,
-  "Depression": 2,
-  "Normal": 3,
-  "Personality disorder": 4,
-  "Stress": 5
+  "C0": 0,
+  "C1": 1,
+  "C2": 2,
+  "C3": 3,
+  "C4": 4,
+  "C5": 5
 }
