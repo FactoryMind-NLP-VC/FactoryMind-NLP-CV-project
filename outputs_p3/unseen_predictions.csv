@@ -1,0 +1,8 @@
+Unseen text,Preprocessed,SVM,Naive Bayes,Simple RNN,LSTM,GRU
+"I am not depressed, just tired after a long week at work",i am not depressed just tired after a long week at work,n/a,n/a,Anxiety,Bipolar,Normal
+I am not feeling anxious or sad anymore,i am not feeling anxious or sad anymore,n/a,n/a,Anxiety,Normal,Personality disorder
+I can't stop worrying about everything and my heart races before every exam,i can't stop worrying about everything and my heart races before every exam,n/a,n/a,Anxiety,Bipolar,Stress
+Nothing feels worth doing any more and I have never felt this empty,nothing feels worth doing any more and i have never felt this empty,n/a,n/a,Anxiety,Personality disorder,Normal
+"Had a great day at the park with my friends, no complaints at all",had a great day at the park with my friends no complaints at all,n/a,n/a,Anxiety,Bipolar,Normal
+My deadlines are piling up and I feel completely overwhelmed and under pressure,my deadlines are piling up and i feel completely overwhelmed and under pressure,n/a,n/a,Anxiety,Normal,Normal
+I feel like my mood swings from extremely high energy to crashing lows within days,i feel like my mood swings from extremely high energy to crashing lows within days,n/a,n/a,Anxiety,Normal,Normal

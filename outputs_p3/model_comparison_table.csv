@@ -1,0 +1,4 @@
+Model,Train Time (s),Test Accuracy,Macro Precision,Macro Recall,Macro F1,Weighted F1
+Simple RNN,118.39,0.164,0.1703,0.1651,0.1579,0.1672
+LSTM,40.22,0.164,0.1792,0.1894,0.1068,0.1018
+GRU,258.18,0.136,0.0679,0.1278,0.0579,0.0592

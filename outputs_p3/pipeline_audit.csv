@@ -1,0 +1,4 @@
+check,passed,detail
+label_map is alphabetical & ids are 0..K-1,True,"['Anxiety', 'Bipolar', 'Depression', 'Normal', 'Personality disorder', 'Stress']"
+'Suicidal' merged away,True,
+train.csv / test.csv present,False,not found - split checks skipped
