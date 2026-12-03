@@ -13,3 +13,15 @@ torch
 nltk
 tensorflow
 reportlab
+rank_bm25
+rapidfuzz
+seqeval
+faiss-cpu
+sentence-transformers
+umap-learn
+hdbscan
+pypdf
+fastapi
+streamlit
+pydantic
+rank-bm25

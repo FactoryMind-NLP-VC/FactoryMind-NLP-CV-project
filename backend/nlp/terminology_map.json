@@ -1,0 +1,28 @@
+{
+    "arabizi_to_en": {
+        "makina": "machine",
+        "makna": "machine",
+        "matoor": "motor",
+        "harara": "temperature",
+        "so5ona": "overheating",
+        "sokhona": "overheating",
+        "daght": "pressure",
+        "ghata": "cap",
+        "3atal": "fault",
+        "wa2ef": "stopped",
+        "waqef": "stopped",
+        "tasreeb": "leak",
+        "hawa": "air",
+        "hassas": "sensor",
+        "7assas": "sensor",
+        "laz2": "label",
+        "seir": "conveyor",
+        "sor3a": "speed",
+        "3azm": "torque",
+        "ta2beea": "filling",
+        "wardiya": "shift",
+        "mayel": "tilted",
+        "ma3woog": "skewed",
+        "mo3ayra": "calibration"
+    }
+}
