@@ -1,0 +1,40 @@
+{
+  "data_disclaimer": "All results below were measured on simulated bilingual data and mocked M1/M2 providers.",
+  "nlp_ner_baseline": {
+    "overall_f1": 1.0,
+    "per_language_f1": {
+      "en": 1.0,
+      "ar": 1.0
+    }
+  },
+  "nlp_classifier_baseline": {
+    "macro_f1": 1.0,
+    "per_language_macro_f1": {
+      "en": 1.0,
+      "ar": 1.0
+    }
+  },
+  "nlp_topic_clustering": {
+    "nmi": 0.6452,
+    "ari": 0.475
+  },
+  "rag_50_questions": {
+    "n_questions": 52,
+    "ar_mixed_share": 0.385,
+    "recall_at_5": 1.0,
+    "mrr": 1.0,
+    "ndcg_at_10": 1.0,
+    "citation_validity": 1.0,
+    "data_source": "simulated"
+  },
+  "agent_50_scenarios": {
+    "n_scenarios": 50,
+    "normal_scenarios": 30,
+    "mismatched_scenarios": 20,
+    "agent_task_success_rate": 1.0,
+    "critical_unsupported_claims": 0,
+    "avg_tool_calls": 5.0,
+    "avg_latency_sec": 0.002,
+    "data_source": "simulated"
+  }
+}
