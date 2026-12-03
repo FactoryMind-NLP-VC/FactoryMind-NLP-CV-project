@@ -1,0 +1,50 @@
+{
+  "experiment_name": "factorymind_cv_classifier",
+  "run_name": "ablation_clahe_clahe_off",
+  "params": {
+    "num_classes": 3,
+    "class_names": [
+      "normal",
+      "cap_tilted",
+      "dent"
+    ],
+    "pretrained": false,
+    "batch_size": 16,
+    "stage1_epochs": 1,
+    "stage1_lr": 0.001,
+    "stage2_epochs": 1,
+    "stage2_lr": 5e-05,
+    "weight_decay": 0.01,
+    "label_smoothing": 0.05,
+    "early_stopping_patience": 5,
+    "orientation_sensitive": false,
+    "enable_augmentations": true,
+    "seed": 42,
+    "device": "cpu",
+    "use_mlflow": false,
+    "use_wandb": false,
+    "run_name": "ablation_clahe_clahe_off"
+  },
+  "summary": {
+    "train_loss": 1.0935670137405396,
+    "train_macro_f1": 0.41269841269841273,
+    "val_loss": 1.0986905097961426,
+    "val_macro_f1": 0.16666666666666666
+  },
+  "history": [
+    {
+      "step": 1,
+      "train_loss": 1.0546388626098633,
+      "train_macro_f1": 0.16666666666666666,
+      "val_loss": 1.0986639261245728,
+      "val_macro_f1": 0.16666666666666666
+    },
+    {
+      "step": 2,
+      "train_loss": 1.0935670137405396,
+      "train_macro_f1": 0.41269841269841273,
+      "val_loss": 1.0986905097961426,
+      "val_macro_f1": 0.16666666666666666
+    }
+  ]
+}

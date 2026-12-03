@@ -1,0 +1,4 @@
+dataset_id,dataset_name,license,commercial_allowed,academic_benchmark_only,source_url,local_relative_path,notes
+visa,VisA Benchmark,CC BY 4.0,true,false,https://github.com/amazon-science/spot-diff,data/raw/visa,"Packaging-relevant categories (capsules, pipe_fryum, chewinggum, macaroni) plus pcb; PatchCore trained on normal images only using official splits."
+mvtec_ad,MVTec AD,CC BY-NC-SA 4.0,false,true,https://www.mvtec.com/company/research/datasets/mvtec-ad,data/raw/mvtec_ad,"STRICTLY NON-COMMERCIAL ACADEMIC BENCHMARKING ONLY. Do not deploy weights or images in commercial production."
+own_photos,FactoryMind Consumer Packaging Photo Set,Internal Coursework,false,true,internal://data/raw/own_photos,data/raw/own_photos,"150-300 consumer packaging photos across 5 defect classes (cap_tilted, label_skewed_wrinkled, dent, low_fill, missing_seal) plus normal under varied lighting."
