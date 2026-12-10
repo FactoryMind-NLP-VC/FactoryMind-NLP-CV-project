@@ -25,3 +25,12 @@ fastapi
 streamlit
 pydantic
 rank-bm25
+lightgbm
+ruptures
+shap
+imbalanced-learn
+fastapi
+httpx
+python-multipart
+uvicorn
+plotly
