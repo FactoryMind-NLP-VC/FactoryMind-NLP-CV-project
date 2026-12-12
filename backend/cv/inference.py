@@ -215,6 +215,14 @@ class CVInspectorService:
             else:
                 class_probs = fallback_probs
                 predicted_defect = max(class_probs.items(), key=lambda kv: kv[1])[0]
+            if compute_gradcam and gradcam_overlay is None:
+                # Spatial gradient-magnitude attribution fallback when classifier weights are absent
+                gray_f = cv2.cvtColor(rgb, cv2.COLOR_RGB2GRAY).astype(np.float32) / 255.0
+                gx = cv2.Sobel(gray_f, cv2.CV_32F, 1, 0, ksize=3)
+                gy = cv2.Sobel(gray_f, cv2.CV_32F, 0, 1, ksize=3)
+                gmag = cv2.GaussianBlur(np.sqrt(gx * gx + gy * gy), (19, 19), 3.0)
+                gmag = (gmag - gmag.min()) / (gmag.max() - gmag.min() + 1e-6)
+                gradcam_overlay = overlay_cam_on_rgb(rgb, gmag.astype(np.float32), alpha=0.45)
 
         return InspectionResult(
             filename=filename,

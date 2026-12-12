@@ -21,9 +21,9 @@ ID2LABEL = {idx: lbl for lbl, idx in LABEL2ID.items()}
 
 GAZETTEER: Dict[str, List[str]] = {
     "ASSET": [
-        "capper 1", "capper 2", "capping head 01", "torque head 2",
-        "labeler 1", "label feed 01", "filler 1", "piston filler 01",
-        "vision camera 1", "optical inspector",
+        "capper 1", "capper number 1", "capper 2", "capper number 2", "capping head 01", "torque head 2",
+        "labeler 1", "labeler number 1", "label feed 01", "filler 1", "filler number 1", "piston filler 01",
+        "vision camera 1", "camera number 1", "optical inspector",
         "ماكينه الغطا 1", "راس الغطا 2", "ماكينه الملصقات 1",
         "ماكينه التعبئه 1", "كاميرا الفحص 1", "راس التغطيه 1",
     ],
@@ -33,7 +33,7 @@ GAZETTEER: Dict[str, List[str]] = {
         "موتور", "حساس", "سير", "ورق", "رول",
     ],
     "SYMPTOM": [
-        "jammed", "tilted cap", "off-center caps", "overheating", "torque drift",
+        "jammed", "tilted cap", "cap tilted", "tilted", "off-center caps", "overheating", "torque drift",
         "skewed", "low fill", "underfilling", "air leak", "false rejects",
         "sensor drift", "loose caps", "مايل", "انحشار", "تسريب", "رفض كاذب", "سخونه",
     ],

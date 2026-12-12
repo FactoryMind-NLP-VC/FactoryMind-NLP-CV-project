@@ -1,0 +1,52 @@
+[
+  {
+    "doc_id": "SOP-CAP-01",
+    "sop_version": "v2.3",
+    "tenant_id": "tenant_demo",
+    "asset_id": "CAP-01",
+    "cause_family": "cap_misalignment",
+    "language": "en",
+    "simulated": "true",
+    "text": "SOP-CAP-01 (v2.3): Capper 1 Alignment & Chute Inspection. If tilted or off-center caps exceed 1.5% on LINE-A, inspect the star-wheel guide and capper chuck height. Standard air pressure is 6.0 bar and line speed 120 rpm. Do not adjust chuck torque before verifying chute rail clearance."
+  },
+  {
+    "doc_id": "SOP-TRQ-02",
+    "sop_version": "v1.8",
+    "tenant_id": "tenant_demo",
+    "asset_id": "CAP-02",
+    "cause_family": "torque_drift",
+    "language": "mixed",
+    "simulated": "true",
+    "text": "SOP-TRQ-02 (v1.8): Capping Head Torque Drift / معايرة عزم الغطاء. Nominal torque on Capper 2 is 2.4 Nm at 45 deg C max motor temperature. عند ارتفاع حرارة الموتور عن 55 deg C يحدث انحراف في العزم (torque drift). Check clutch spring tension and log torque meter reading before restart."
+  },
+  {
+    "doc_id": "SOP-LBL-03",
+    "sop_version": "v3.1",
+    "tenant_id": "tenant_demo",
+    "asset_id": "LBL-01",
+    "cause_family": "label_feed_jam",
+    "language": "ar",
+    "simulated": "true",
+    "text": "SOP-LBL-03 (v3.1): إجراءات فك انحشار وحدة الملصقات (Labeler 1). عند توقف سير الملصقات أو وجود ملصق معوج، يجب تنظيف رول السحب من بقايا الغراء وضبط شد البكرة على 1.2 bar ومراجعة حساس الورق قبل تشغيل الوردية."
+  },
+  {
+    "doc_id": "SOP-FIL-04",
+    "sop_version": "v2.0",
+    "tenant_id": "tenant_demo",
+    "asset_id": "FIL-01",
+    "cause_family": "fill_level_variation",
+    "language": "en",
+    "simulated": "true",
+    "text": "SOP-FIL-04 (v2.0): Piston Filler 01 Volume Consistency. Target fill volume is 500 ml (+/- 3 ml). Low fill or foam overflow indicates air leak in manifold seal or pressure drop below 4.5 bar. Inspect O-rings and purge line."
+  },
+  {
+    "doc_id": "SOP-CAL-05",
+    "sop_version": "v1.4",
+    "tenant_id": "tenant_demo",
+    "asset_id": "CAM-01",
+    "cause_family": "calibration_drift",
+    "language": "mixed",
+    "simulated": "true",
+    "text": "SOP-CAL-05 (v1.4): Vision Camera 1 Calibration / معايرة كاميرا الفحص. Run golden reference bottle test every shift. If false reject rate rises without physical defects, recalibrate exposure and white-balance under 6500K dome lighting."
+  }
+]

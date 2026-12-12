@@ -80,15 +80,36 @@ def normalize_text(
     return re.sub(r"\s+", " ", text).strip()
 
 
+ARABIZI_WORD_RE = re.compile(r"\b(?:[a-z]*[235789][a-z]+|[a-z]+[235789][a-z]*)\b", re.I)
+
+
+def _arabizi_vocab() -> set:
+    if not TERM_MAP_PATH.exists():
+        return set()
+    try:
+        return set(json.loads(TERM_MAP_PATH.read_text(encoding="utf-8")).get("arabizi_to_en", {}).keys())
+    except Exception:
+        return set()
+
+
 def detect_language(text: str) -> Literal["en", "ar", "mixed"]:
-    """Script-heuristic per-sentence language ID ('en', 'ar', or 'mixed')."""
-    ar_n = len(AR_RE.findall(text or ""))
-    en_n = len(EN_RE.findall(text or ""))
+    """Script + Arabizi heuristic per-sentence language ID ('en', 'ar', or 'mixed')."""
+    raw = text or ""
+    ar_n = len(AR_RE.findall(raw))
+    en_n = len(EN_RE.findall(raw))
     tot = ar_n + en_n
     if tot == 0:
         return "en"
     ratio = ar_n / tot
-    return "ar" if ratio >= 0.75 else ("en" if ratio <= 0.15 else "mixed")
+    if ratio >= 0.75:
+        return "ar"
+    if ratio <= 0.15:
+        toks = [t.lower().strip(".,;:!?()[]{}") for t in raw.split()]
+        arabizi_hits = sum(1 for t in toks if t in _arabizi_vocab() or ARABIZI_WORD_RE.match(t))
+        if arabizi_hits >= 2:
+            return "mixed"
+        return "en"
+    return "mixed"
 
 
 def extract_pdf_text(pdf_path: Path) -> List[Dict[str, str]]:

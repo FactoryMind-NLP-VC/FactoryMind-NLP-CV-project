@@ -7,13 +7,16 @@ from backend.cv.classifier.model import (
     unfreeze_last_two_blocks_for_stage2,
 )
 from backend.cv.classifier.tracking import ExperimentTracker
-from backend.cv.classifier.train import (
-    ClassifierTrainConfig,
-    compute_class_weights,
-    load_classifier_checkpoint,
-    save_classifier_checkpoint,
-    train_efficientnet_classifier,
-)
+try:
+    from backend.cv.classifier.train import (
+        ClassifierTrainConfig,
+        compute_class_weights,
+        load_classifier_checkpoint,
+        save_classifier_checkpoint,
+        train_efficientnet_classifier,
+    )
+except ImportError:
+    pass
 
 __all__ = [
     "ClassifierTrainConfig",

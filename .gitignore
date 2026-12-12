@@ -223,3 +223,7 @@ datasets/
 
 # Ensure virtual environment directories are ignored
 venv/
+
+# Node / Next.js
+node_modules/
+.next/

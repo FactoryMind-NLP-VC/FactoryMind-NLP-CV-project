@@ -1,9 +1,13 @@
 import uuid
 from typing import Any, Dict, List
 from backend.agent.guardrails import assert_tool_allowed, sanitize_untrusted_doc
-from backend.agent.tools import verify_join
+from backend.agent.tools import (
+    detect_changepoints_live,
+    get_metric_window_live,
+    inspect_images_live,
+    verify_join,
+)
 from backend.contracts import Investigation
-from backend.mocks.member1_2_mocks import mock_detect_changepoints, mock_get_metric_window, mock_inspect_images
 from backend.nlp.corpus import SOPS
 from backend.rag.answer_schema import AnswerContract
 from backend.rag.citation_check import verify_citations
@@ -30,11 +34,11 @@ def run_investigation_agent(
         audit_log.append({"step": len(audit_log) + 1, "tool": name, "args": safe_args, "result_summary": str(res)[:160]})
         return res
 
-    met = call_tool("get_metric_window", mock_get_metric_window, tenant_id=tenant_id, asset_id=asset_id, start_ts=start_ts, end_ts=end_ts)
+    met = call_tool("get_metric_window", get_metric_window_live, tenant_id=tenant_id, asset_id=asset_id, start_ts=start_ts, end_ts=end_ts)
     evidence_store[met["evidence_id"]] = met
-    cp = call_tool("detect_changepoints", mock_detect_changepoints, tenant_id=tenant_id, asset_id=asset_id, start_ts=start_ts, end_ts=end_ts)
+    cp = call_tool("detect_changepoints", detect_changepoints_live, tenant_id=tenant_id, asset_id=asset_id, start_ts=start_ts, end_ts=end_ts)
     evidence_store[cp["evidence_id"]] = cp
-    imgs = call_tool("inspect_images", mock_inspect_images, tenant_id=tenant_id, asset_id=asset_id, batch_id=batch_id)
+    imgs = call_tool("inspect_images", inspect_images_live, tenant_id=tenant_id, asset_id=asset_id, batch_id=batch_id)
     for im in imgs:
         evidence_store[im["evidence_id"]] = im
 

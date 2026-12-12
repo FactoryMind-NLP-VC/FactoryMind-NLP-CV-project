@@ -1,0 +1,37 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
+    container_name: factorymind-backend
+    ports:
+      - "8000:8000"
+    environment:
+      FM_ALLOW_MOCKS: "false"
+      FM_REQUIRE_AUTH: "true"
+      FM_JWT_SECRET: "${FM_JWT_SECRET:-change-me-in-production}"
+      FM_CORS_ORIGINS: "${FM_CORS_ORIGINS:-http://localhost:3000,http://127.0.0.1:3000}"
+      FM_PLANT_ATTRIBUTION: "${FM_PLANT_ATTRIBUTION:-FactoryMind v2 (Production Line-1)}"
+    volumes:
+      - ./models:/app/models
+      - ./artifacts:/app/artifacts
+      - ./data:/app/data
+      - ./outputs_p3:/app/outputs_p3
+      - ./outputs_m3:/app/outputs_m3
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend
+      args:
+        FM_API: "http://backend:8000"
+    container_name: factorymind-frontend
+    ports:
+      - "3000:3000"
+    environment:
+      FM_API: "http://backend:8000"
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped

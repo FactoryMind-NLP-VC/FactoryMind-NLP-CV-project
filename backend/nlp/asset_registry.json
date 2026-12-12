@@ -1,7 +1,7 @@
 [
-  {"asset_id": "CAP-01", "line_id": "LINE-A", "aliases": ["Capper 1", "Capping Head 01", "ماكينة الغطا 1", "capper-1"]},
-  {"asset_id": "CAP-02", "line_id": "LINE-A", "aliases": ["Capper 2", "Torque Head 2", "رأس العزم 2"]},
-  {"asset_id": "LBL-01", "line_id": "LINE-A", "aliases": ["Labeler 1", "Label Feed 01", "ماكينة الملصقات 1", "lazq-1"]},
-  {"asset_id": "FIL-01", "line_id": "LINE-A", "aliases": ["Filler 1", "Piston Filler 01", "ماكينة التعبئة 1"]},
-  {"asset_id": "CAM-01", "line_id": "LINE-A", "aliases": ["Vision Camera 1", "Optical Inspector", "كاميرا الفحص 1"]}
+  {"asset_id": "CAP-01", "line_id": "LINE-A", "aliases": ["Capper 1", "Capper number 1", "Capping Head 01", "ماكينة الغطا 1", "capper-1"]},
+  {"asset_id": "CAP-02", "line_id": "LINE-A", "aliases": ["Capper 2", "Capper number 2", "Torque Head 2", "رأس العزم 2"]},
+  {"asset_id": "LBL-01", "line_id": "LINE-A", "aliases": ["Labeler 1", "Labeler number 1", "Label Feed 01", "ماكينة الملصقات 1", "lazq-1"]},
+  {"asset_id": "FIL-01", "line_id": "LINE-A", "aliases": ["Filler 1", "Filler number 1", "Piston Filler 01", "ماكينة التعبئة 1"]},
+  {"asset_id": "CAM-01", "line_id": "LINE-A", "aliases": ["Vision Camera 1", "Camera number 1", "Optical Inspector", "كاميرا الفحص 1"]}
 ]

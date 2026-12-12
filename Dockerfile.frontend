@@ -1,0 +1,19 @@
+FROM node:20-alpine AS builder
+WORKDIR /app
+
+COPY frontend/web/package*.json ./
+RUN npm ci
+
+COPY frontend/web/ .
+ARG FM_API=http://backend:8000
+ENV FM_API=${FM_API}
+RUN npm run build
+
+FROM node:20-alpine AS runner
+WORKDIR /app
+
+ENV NODE_ENV=production
+COPY --from=builder /app ./
+
+EXPOSE 3000
+CMD ["npm", "run", "start"]

@@ -1,7 +1,12 @@
 # backend/contracts.py
 from datetime import datetime, timezone
+import os
 from typing import Any, Dict, List, Literal, Optional
 from pydantic import BaseModel, Field
+
+
+def _default_attribution() -> str:
+    return os.getenv("FM_PLANT_ATTRIBUTION", "FactoryMind v2 (simulated)")
 
 
 class QualityEvent(BaseModel):
@@ -44,7 +49,7 @@ class EvidenceItem(BaseModel):
     batch_id: Optional[str] = None
     content_pointer: str
     model_version: str
-    attribution: str = "FactoryMind v2 (simulated)"
+    attribution: str = Field(default_factory=_default_attribution)
     license_scope: str = "internal_coursework"
     link_quality: Literal["exact_timestamp", "same_batch_only", "mismatched"] = "exact_timestamp"
     metadata: Dict[str, Any] = Field(default_factory=dict)

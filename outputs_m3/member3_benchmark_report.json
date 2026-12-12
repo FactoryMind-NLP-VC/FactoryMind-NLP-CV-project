@@ -34,7 +34,7 @@
     "agent_task_success_rate": 1.0,
     "critical_unsupported_claims": 0,
     "avg_tool_calls": 5.0,
-    "avg_latency_sec": 0.002,
+    "avg_latency_sec": 0.0042,
     "data_source": "simulated"
   }
 }

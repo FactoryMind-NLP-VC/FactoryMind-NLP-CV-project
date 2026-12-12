@@ -1,0 +1,74 @@
+{
+  "experiment_name": "factorymind_cv_classifier",
+  "run_name": "run_1797034062",
+  "params": {
+    "num_classes": 6,
+    "class_names": [
+      "normal",
+      "cap_tilted",
+      "label_skewed_wrinkled",
+      "dent",
+      "low_fill",
+      "missing_seal"
+    ],
+    "pretrained": true,
+    "batch_size": 8,
+    "stage1_epochs": 2,
+    "stage1_lr": 0.001,
+    "stage2_epochs": 3,
+    "stage2_lr": 5e-05,
+    "weight_decay": 0.01,
+    "label_smoothing": 0.05,
+    "early_stopping_patience": 5,
+    "orientation_sensitive": false,
+    "enable_augmentations": true,
+    "seed": 42,
+    "device": "cpu",
+    "use_mlflow": false,
+    "use_wandb": false,
+    "run_name": null
+  },
+  "summary": {
+    "train_loss": 3.1220837320600237,
+    "train_macro_f1": 0.15555555555555556,
+    "val_loss": 1.882710337638855,
+    "val_macro_f1": 0.16666666666666666
+  },
+  "history": [
+    {
+      "step": 1,
+      "train_loss": 2.9755917957850864,
+      "train_macro_f1": 0.08333333333333333,
+      "val_loss": 1.6847753524780273,
+      "val_macro_f1": 0.16666666666666666
+    },
+    {
+      "step": 2,
+      "train_loss": 2.936950615474156,
+      "train_macro_f1": 0.10227272727272728,
+      "val_loss": 1.6166934967041016,
+      "val_macro_f1": 0.16666666666666666
+    },
+    {
+      "step": 3,
+      "train_loss": 2.5613626411982944,
+      "train_macro_f1": 0.12962962962962962,
+      "val_loss": 1.7384907007217407,
+      "val_macro_f1": 0.16666666666666666
+    },
+    {
+      "step": 4,
+      "train_loss": 2.8500845772879466,
+      "train_macro_f1": 0.13468013468013468,
+      "val_loss": 1.8267502784729004,
+      "val_macro_f1": 0.16666666666666666
+    },
+    {
+      "step": 5,
+      "train_loss": 3.1220837320600237,
+      "train_macro_f1": 0.15555555555555556,
+      "val_loss": 1.882710337638855,
+      "val_macro_f1": 0.16666666666666666
+    }
+  ]
+}

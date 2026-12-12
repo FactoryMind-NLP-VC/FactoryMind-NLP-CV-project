@@ -26,17 +26,17 @@
     "run_name": "ablation_fine_tuning_stage1_only_frozen"
   },
   "summary": {
-    "train_loss": 1.0646687746047974,
-    "train_macro_f1": 0.16666666666666666,
-    "val_loss": 1.098662257194519,
+    "train_loss": 2.6978747844696045,
+    "train_macro_f1": 0.13333333333333333,
+    "val_loss": 1.1078341007232666,
     "val_macro_f1": 0.16666666666666666
   },
   "history": [
     {
       "step": 1,
-      "train_loss": 1.0646687746047974,
-      "train_macro_f1": 0.16666666666666666,
-      "val_loss": 1.098662257194519,
+      "train_loss": 2.6978747844696045,
+      "train_macro_f1": 0.13333333333333333,
+      "val_loss": 1.1078341007232666,
       "val_macro_f1": 0.16666666666666666
     }
   ]
