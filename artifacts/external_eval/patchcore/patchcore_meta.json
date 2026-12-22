@@ -1,0 +1,13 @@
+{
+  "threshold": 48.62162399291992,
+  "spatial_shape": [
+    28,
+    28
+  ],
+  "coreset_ratio": 0.1,
+  "coreset_proj_dim": 128,
+  "neighborhood_kernel": 3,
+  "gaussian_sigma": 4.0,
+  "input_size": 224,
+  "seed": 42
+}

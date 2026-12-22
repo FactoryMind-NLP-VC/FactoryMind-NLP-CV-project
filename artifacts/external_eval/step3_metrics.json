@@ -1,0 +1,213 @@
+{
+  "datasets": {
+    "cv_own_photos": {
+      "path": "data/raw/own_photos",
+      "license": "Internal Coursework",
+      "role": "Train/Val/Test (session-stratified 70/15/15)"
+    },
+    "cv_external_blockers": {
+      "visa": "Reachable (1.84 GB at ~0.31 MB/s) \u2014 skipped full download due to size/bandwidth",
+      "mvtec_ad": "HTTP 404 / requires manual license acceptance on mvtec.com"
+    },
+    "ts_ai4i2020": {
+      "path": "data/external/ts/ai4i2020.csv",
+      "sha256": "dc6630cd9b1f0f853922fad78a1b6436570d3f1ec863f1dd5c4340ac56bc8a8e",
+      "license": "CC BY 4.0 (UCI)",
+      "role": "Train/Val/Test (stratified 60/20/20)"
+    },
+    "nlp_external_smoke": {
+      "path": "data/external/nlp/nhtsa_external_sample.csv",
+      "sha256": "8c4ff53664d898a043fd98d2d1132233d675e69cf1dad4a0c101f059a834c162",
+      "license": "Public Domain (NHTSA)",
+      "role": "External/Smoke evaluation only (core 6-class labels untouched)"
+    },
+    "rag_nist_pdf": {
+      "path": "data/external/rag_sops/NIST_AMS_100_40.pdf",
+      "sha256": "a3414b61196f4cee3bbfa903dc219e4029f10478e73fa2e2f8b39c0e9f670556",
+      "license": "Public Domain (NIST)",
+      "role": "External PDF SOP/Manual indexing & grounded RAG evaluation"
+    }
+  },
+  "cv": {
+    "splits": {
+      "train": 14,
+      "val": 3,
+      "test": 6
+    },
+    "dedup_dropped": 13,
+    "patchcore": {
+      "fit_stats": {
+        "n_train_images": 1,
+        "total_patches": 784,
+        "coreset_patches": 78,
+        "coreset_ratio": 0.1,
+        "embedding_dim": 1536
+      },
+      "val_stats": {
+        "threshold": 48.62162399291992,
+        "val_f1": 0.8,
+        "val_precision": 0.6666666666666666,
+        "val_recall": 1.0,
+        "method": 1.0
+      },
+      "test_image_auroc": 1.0,
+      "test_image_pr_auc": 1.0,
+      "heatmap_path": "artifacts/external_eval/patchcore_test_panel.png"
+    },
+    "efficientnet_b0_6class": {
+      "test_accuracy": 0.1667,
+      "test_macro_f1": 0.0476,
+      "gradcam_path": "artifacts/external_eval/gradcam_test.png"
+    }
+  },
+  "ts": {
+    "rows": 10000,
+    "split": {
+      "train": 6000,
+      "val": 2000,
+      "test": 2000
+    },
+    "supervised_machine_failure": {
+      "logreg": {
+        "roc_auc": 0.9254,
+        "pr_auc": 0.412,
+        "precision": 0.5,
+        "recall": 0.4118,
+        "f1": 0.4516,
+        "threshold": 0.901,
+        "tp": 28,
+        "fp": 28,
+        "fn": 40,
+        "tn": 1904
+      },
+      "random_forest": {
+        "roc_auc": 0.9745,
+        "pr_auc": 0.8735,
+        "precision": 0.9062,
+        "recall": 0.8529,
+        "f1": 0.8788,
+        "threshold": 0.4001,
+        "tp": 58,
+        "fp": 6,
+        "fn": 10,
+        "tn": 1926
+      },
+      "lightgbm": {
+        "roc_auc": 0.9771,
+        "pr_auc": 0.8951,
+        "precision": 0.875,
+        "recall": 0.8235,
+        "f1": 0.8485,
+        "threshold": 0.434,
+        "tp": 56,
+        "fp": 8,
+        "fn": 12,
+        "tn": 1924
+      }
+    },
+    "supervised_failure_modes": {
+      "TWF": {
+        "n_pos": 46,
+        "roc_auc": 0.9513,
+        "pr_auc": 0.4147,
+        "precision": 0.0792,
+        "recall": 0.8889,
+        "f1": 0.1455,
+        "threshold": 0.0,
+        "tp": 8,
+        "fp": 93,
+        "fn": 1,
+        "tn": 1898
+      },
+      "HDF": {
+        "n_pos": 115,
+        "roc_auc": 1.0,
+        "pr_auc": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "threshold": 1.0,
+        "tp": 23,
+        "fp": 0,
+        "fn": 0,
+        "tn": 1977
+      },
+      "PWF": {
+        "n_pos": 95,
+        "roc_auc": 0.9997,
+        "pr_auc": 0.9648,
+        "precision": 0.95,
+        "recall": 1.0,
+        "f1": 0.9744,
+        "threshold": 0.2019,
+        "tp": 19,
+        "fp": 1,
+        "fn": 0,
+        "tn": 1980
+      },
+      "OSF": {
+        "n_pos": 98,
+        "roc_auc": 1.0,
+        "pr_auc": 1.0,
+        "precision": 0.95,
+        "recall": 1.0,
+        "f1": 0.9744,
+        "threshold": 0.9665,
+        "tp": 19,
+        "fp": 1,
+        "fn": 0,
+        "tn": 1980
+      },
+      "RNF": {
+        "n_pos": 19,
+        "roc_auc": 0.6785,
+        "pr_auc": 0.0038,
+        "precision": 0.0046,
+        "recall": 0.75,
+        "f1": 0.0091,
+        "threshold": 0.0,
+        "tp": 3,
+        "fp": 653,
+        "fn": 1,
+        "tn": 1343
+      }
+    },
+    "unsupervised_anomaly": {
+      "isolation_forest": {
+        "test_roc_auc": 0.8397,
+        "test_pr_auc": 0.1273
+      },
+      "lof": {
+        "test_roc_auc": 0.8925,
+        "test_pr_auc": 0.3711
+      }
+    },
+    "shap_plot": "artifacts/external_eval/ai4i_shap.png"
+  },
+  "nlp": {
+    "internal_bilingual_baseline_macro_f1": 1.0,
+    "external_smoke_n": 100,
+    "external_text_col": "summary",
+    "external_lang_counts": {
+      "mixed": 1,
+      "en": 99
+    },
+    "external_samples_with_entities": 15,
+    "external_predicted_cause_dist": {
+      "fill_level_variation": 65,
+      "other": 16,
+      "calibration_drift": 4,
+      "label_feed_jam": 3,
+      "torque_drift": 8,
+      "cap_misalignment": 4
+    }
+  },
+  "rag": {
+    "nist_pdf_pages_extracted": 31,
+    "nist_pdf_nonempty_pages": 31,
+    "total_indexed_chunks": 45,
+    "top_hit_chunk_id": "NIST-AMS-100-40-P9#c0",
+    "grounded_citation_passed": true,
+    "ungrounded_abstained": true
+  }
+}

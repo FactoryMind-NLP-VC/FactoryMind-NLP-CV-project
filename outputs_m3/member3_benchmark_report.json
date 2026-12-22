@@ -1,17 +1,20 @@
 {
   "data_disclaimer": "All results below were measured on simulated bilingual data and mocked M1/M2 providers.",
+  "model_status_note": "Reported NLP metrics reflect fast CPU baselines (Gazetteer NER, TF-IDF+LR Classifier, TF-IDF+KMeans Clustering, Extractive TF-IDF Summary). Transformer NER/Classifier (xlm-roberta-base) and UMAP+HDBSCAN are implemented for GPU/full runs.",
   "nlp_ner_baseline": {
     "overall_f1": 1.0,
     "per_language_f1": {
       "en": 1.0,
-      "ar": 1.0
+      "ar": 1.0,
+      "mixed": 1.0
     }
   },
   "nlp_classifier_baseline": {
     "macro_f1": 1.0,
     "per_language_macro_f1": {
       "en": 1.0,
-      "ar": 1.0
+      "ar": 1.0,
+      "mixed": 1.0
     }
   },
   "nlp_topic_clustering": {
@@ -19,22 +22,35 @@
     "ari": 0.475
   },
   "rag_50_questions": {
-    "n_questions": 52,
-    "ar_mixed_share": 0.385,
+    "n_questions": 50,
+    "ar_mixed_share": 0.5,
+    "dense_enabled": true,
     "recall_at_5": 1.0,
-    "mrr": 1.0,
-    "ndcg_at_10": 1.0,
+    "mrr": 0.8967,
+    "ndcg_at_10": 0.9231,
     "citation_validity": 1.0,
     "data_source": "simulated"
   },
   "agent_50_scenarios": {
+    "mode": "state_graph",
     "n_scenarios": 50,
     "normal_scenarios": 30,
     "mismatched_scenarios": 20,
     "agent_task_success_rate": 1.0,
     "critical_unsupported_claims": 0,
     "avg_tool_calls": 5.0,
-    "avg_latency_sec": 0.0042,
+    "avg_latency_sec": 0.4371,
+    "data_source": "simulated"
+  },
+  "agent_fixed_pipeline_baseline": {
+    "mode": "fixed_pipeline",
+    "n_scenarios": 50,
+    "normal_scenarios": 30,
+    "mismatched_scenarios": 20,
+    "agent_task_success_rate": 1.0,
+    "critical_unsupported_claims": 0,
+    "avg_tool_calls": 6.0,
+    "avg_latency_sec": 0.3863,
     "data_source": "simulated"
   }
 }

@@ -36,7 +36,11 @@ def main() -> None:
     )
     parser.add_argument("--dataset", choices=["visa", "mvtec_ad", "own_photos"], default="visa")
     parser.add_argument("--categories", nargs="*", default=None)
+    parser.add_argument("--visa-dir", default="data/raw/visa")
+    parser.add_argument("--mvtec-dir", default="data/raw/mvtec_ad")
     parser.add_argument("--own-dir", default="data/raw/own_photos")
+    parser.add_argument("--max-train-images", type=int, default=150, help="Cap normal train images on CPU (0 = all).")
+    parser.add_argument("--max-val-images", type=int, default=100, help="Cap val/calibration images on CPU (0 = all).")
     parser.add_argument("--coreset-ratio", type=float, default=0.10)
     parser.add_argument("--stage1-epochs", type=int, default=8)
     parser.add_argument("--stage2-epochs", type=int, default=15)
@@ -51,26 +55,51 @@ def main() -> None:
 
     if args.task == "patchcore":
         if args.dataset == "visa":
-            train_samples = load_visa_dataset(categories=args.categories, split="train")
-            test_samples = load_visa_dataset(categories=args.categories, split="test")
+            visa_root = resolve_repo_path(args.visa_dir)
+            if not visa_root.exists():
+                raise FileNotFoundError(
+                    f"VisA dataset not found at {visa_root}. Download VisA there or use '--dataset own_photos'."
+                )
+            cats = None if (args.categories and "all" in args.categories) else (args.categories if args.categories else ["capsules"])
+            print(f"[PatchCore] Loading VisA categories={cats or 'ALL'} from {visa_root}...", flush=True)
+            train_samples = load_visa_dataset(visa_root=visa_root, categories=cats, split="train")
+            test_samples = load_visa_dataset(visa_root=visa_root, categories=cats, split="test")
         elif args.dataset == "mvtec_ad":
-            train_samples = load_mvtec_dataset(
-                categories=args.categories,
-                split="train",
-                academic_benchmark=True,
-                commercial_context=False,
-            )
-            test_samples = load_mvtec_dataset(
-                categories=args.categories,
-                split="test",
-                academic_benchmark=True,
-                commercial_context=False,
-            )
+            mvtec_root = resolve_repo_path(args.mvtec_dir)
+            if not mvtec_root.exists():
+                raise FileNotFoundError(
+                    f"MVTec AD dataset not found at {mvtec_root}. Download MVTec AD there (academic only) or use '--dataset own_photos'."
+                )
+            train_samples = load_mvtec_dataset(mvtec_root=mvtec_root, split="train", academic_benchmark=True)
+            test_samples = load_mvtec_dataset(mvtec_root=mvtec_root, split="test", academic_benchmark=True)
         else:
-            report = prepare_own_photo_splits(root_dir=args.own_dir, seed=args.seed)
+            report = prepare_own_photo_splits(own_root=resolve_repo_path(args.own_dir), seed=args.seed)
             train_samples = report.splits["train"]
             test_samples = report.splits["val"]
 
+        if args.max_train_images > 0 and len(train_samples) > args.max_train_images:
+            # Sample evenly across categories so multi-category training covers all classes
+            by_cat = {}
+            for s in train_samples:
+                by_cat.setdefault(s.category, []).append(s)
+            per_cat = max(1, args.max_train_images // max(1, len(by_cat)))
+            sampled = []
+            for c_list in by_cat.values():
+                sampled.extend(c_list[:per_cat])
+            train_samples = sampled[: args.max_train_images]
+        if args.max_val_images > 0 and len(test_samples) > args.max_val_images:
+            # Keep balanced normal + anomaly samples across categories
+            by_cat_n, by_cat_a = {}, {}
+            for s in test_samples:
+                (by_cat_a if s.is_anomaly else by_cat_n).setdefault(s.category, []).append(s)
+            half = args.max_val_images // 2
+            per_n = max(1, half // max(1, len(by_cat_n)))
+            per_a = max(1, (args.max_val_images - half) // max(1, len(by_cat_a)))
+            norms = [s for lst in by_cat_n.values() for s in lst[:per_n]][:half]
+            anoms = [s for lst in by_cat_a.values() for s in lst[:per_a]][: args.max_val_images - len(norms)]
+            test_samples = norms + anoms
+
+        print(f"[PatchCore] Fitting on {len(train_samples)} train images, calibrating on {len(test_samples)} val images...", flush=True)
         res = train_patchcore(
             train_samples=train_samples,
             val_samples=test_samples,
@@ -80,7 +109,7 @@ def main() -> None:
         print(json.dumps({"fit_stats": res["fit_stats"], "val_stats": res["val_stats"], "saved_dir": res["saved_dir"]}, indent=2))
 
     elif args.task == "classifier":
-        report = prepare_own_photo_splits(root_dir=args.own_dir, seed=args.seed)
+        report = prepare_own_photo_splits(own_root=resolve_repo_path(args.own_dir), seed=args.seed)
         train_cfg = ClassifierTrainConfig(
             stage1_epochs=args.stage1_epochs,
             stage2_epochs=args.stage2_epochs,
@@ -99,7 +128,7 @@ def main() -> None:
         print(json.dumps({"summary": out["summary"], "saved_dir": out["saved_dir"]}, indent=2))
 
     elif args.task == "ablations":
-        report = prepare_own_photo_splits(root_dir=args.own_dir, seed=args.seed)
+        report = prepare_own_photo_splits(own_root=resolve_repo_path(args.own_dir), seed=args.seed)
         cls_results = run_classifier_ablation_suite(
             train_samples=report.splits["train"],
             val_samples=report.splits["val"],

@@ -26,24 +26,24 @@
     "run_name": "ablation_fine_tuning_stage2_unfreeze_last2"
   },
   "summary": {
-    "train_loss": 3.200913906097412,
+    "train_loss": 3.200913667678833,
     "train_macro_f1": 0.09523809523809523,
-    "val_loss": 1.110872507095337,
+    "val_loss": 1.1108973026275635,
     "val_macro_f1": 0.16666666666666666
   },
   "history": [
     {
       "step": 1,
-      "train_loss": 2.6978747844696045,
+      "train_loss": 2.6978750228881836,
       "train_macro_f1": 0.13333333333333333,
       "val_loss": 1.1078341007232666,
       "val_macro_f1": 0.16666666666666666
     },
     {
       "step": 2,
-      "train_loss": 3.200913906097412,
+      "train_loss": 3.200913667678833,
       "train_macro_f1": 0.09523809523809523,
-      "val_loss": 1.110872507095337,
+      "val_loss": 1.1108973026275635,
       "val_macro_f1": 0.16666666666666666
     }
   ]

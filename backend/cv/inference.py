@@ -133,7 +133,7 @@ class CVInspectorService:
             if (p_dir / "memory_bank.pt").exists() and (p_dir / "patchcore_meta.json").exists():
                 from backend.cv.patchcore.model import PatchCoreModel
 
-                self.patchcore = PatchCoreModel.load(p_dir, pretrained=False, device=device)
+                self.patchcore = PatchCoreModel.load(p_dir, pretrained=None, device=device)
                 self.default_threshold = float(self.patchcore.threshold)
 
         if classifier_dir is not None:

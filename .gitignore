@@ -219,7 +219,9 @@ __marimo__/
 # Added by Person 1 – raw and processed data directories
 data/raw/
 data/processed/
+data/external/
 datasets/
+backend/agent/traces/
 
 # Ensure virtual environment directories are ignored
 venv/
@@ -227,3 +229,4 @@ venv/
 # Node / Next.js
 node_modules/
 .next/
+Screen Recording 2026-12-22 004701.mp4

@@ -1,0 +1,60 @@
+{
+  "n_test_total": 160,
+  "n_normal": 60,
+  "n_anomaly": 100,
+  "roc_auc": 0.5085,
+  "pr_auc": 0.6382,
+  "saved_threshold": 1.6208,
+  "at_saved_threshold": {
+    "threshold": 1.6208,
+    "tp": 100,
+    "fp": 60,
+    "fn": 0,
+    "tn": 0,
+    "fpr": 1.0,
+    "fnr": 0.0,
+    "f1": 0.7692
+  },
+  "at_ui_2_50": {
+    "threshold": 2.5,
+    "tp": 100,
+    "fp": 60,
+    "fn": 0,
+    "tn": 0,
+    "fpr": 1.0,
+    "fnr": 0.0,
+    "f1": 0.7692
+  },
+  "at_youden_j": {
+    "threshold": 4.541,
+    "tp": 58,
+    "fp": 30,
+    "fn": 42,
+    "tn": 30,
+    "fpr": 0.5,
+    "fnr": 0.42,
+    "f1": 0.617
+  },
+  "at_best_f1": {
+    "threshold": 4.3738,
+    "tp": 100,
+    "fp": 60,
+    "fn": 0,
+    "tn": 0,
+    "fpr": 1.0,
+    "fnr": 0.0,
+    "f1": 0.7692
+  },
+  "normal_score_stats": {
+    "min": 4.4079,
+    "median": 4.5423,
+    "mean": 4.5621,
+    "max": 4.7668
+  },
+  "anomaly_score_stats": {
+    "min": 4.3738,
+    "median": 4.5575,
+    "mean": 4.5642,
+    "max": 4.7847
+  }
+}

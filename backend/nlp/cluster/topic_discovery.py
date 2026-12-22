@@ -1,9 +1,7 @@
 from typing import Any, Dict, List
 import numpy as np
-from sentence_transformers import SentenceTransformer
-import umap
-import hdbscan
 from sklearn.cluster import KMeans
+from sklearn.decomposition import TruncatedSVD
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics import adjusted_rand_score, normalized_mutual_info_score
 
@@ -29,15 +27,33 @@ def run_tfidf_kmeans_baseline(texts: List[str], true_labels: List[str], n_cluste
 
 
 def run_embedding_umap_hdbscan(texts: List[str], true_labels: List[str], min_cluster_size: int = 8) -> Dict[str, Any]:
+    import hdbscan  # type: ignore
 
-    model = SentenceTransformer("paraphrase-multilingual-MiniLM-L12-v2")
-    embs = model.encode(texts, normalize_embeddings=True)
-    reduced = umap.UMAP(n_components=5, random_state=42).fit_transform(embs)
+    method = "sentence_transformer_umap_hdbscan"
+    fallback_reason = None
+    try:
+        from sentence_transformers import SentenceTransformer  # type: ignore
+        import umap  # type: ignore
+
+        model = SentenceTransformer("paraphrase-multilingual-MiniLM-L12-v2")
+        embs = model.encode(texts, normalize_embeddings=True)
+        reduced = umap.UMAP(n_components=min(5, max(2, len(texts) - 2)), random_state=42).fit_transform(embs)
+    except Exception as exc:
+        method = "tfidf_svd_hdbscan_fallback"
+        fallback_reason = f"{type(exc).__name__}: {exc}"
+        X = TfidfVectorizer(max_features=2000, ngram_range=(1, 2)).fit_transform(texts)
+        n_comp = min(5, max(2, X.shape[1] - 1, len(texts) - 1))
+        reduced = TruncatedSVD(n_components=n_comp, random_state=42).fit_transform(X)
+
     preds = hdbscan.HDBSCAN(min_cluster_size=min_cluster_size).fit_predict(reduced).tolist()
 
-    return {
+    out: Dict[str, Any] = {
         "cluster_ids": preds,
         "nmi": float(normalized_mutual_info_score(true_labels, preds)),
         "ari": float(adjusted_rand_score(true_labels, preds)),
         "n_clusters_found": len(set(preds) - {-1}),
+        "method": method,
     }
+    if fallback_reason:
+        out["fallback_reason"] = fallback_reason
+    return out

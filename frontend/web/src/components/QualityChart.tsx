@@ -161,7 +161,7 @@ export function QualityChart({ points, changepoints, conf }: QualityChartProps) 
                 strokeWidth="1.7"
                 strokeDasharray="5 3"
               />
-              <text x={x + 4} y={chart.padT + 11} fill="#fb7185" fontSize="9.5" fontWeight="600">
+              <text x={x + 4} y={chart.padT + 11 + (idx % 3) * 11} fill="#fb7185" fontSize="9.5" fontWeight="600">
                 CP#{idx + 1}
               </text>
             </g>

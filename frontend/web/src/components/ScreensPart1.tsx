@@ -449,7 +449,7 @@ export function ScreenBTimeline({ tenantId }: { tenantId: string }) {
 export function ScreenECVInspector({ tenantId }: { tenantId: string }) {
   const [assetId, setAssetId] = useState("CAP-01");
   const [batchId, setBatchId] = useState("BATCH-205");
-  const [threshold, setThreshold] = useState(0.5);
+  const [threshold, setThreshold] = useState(2.5);
   const [file, setFile] = useState<File | null>(null);
   const [operatorId, setOperatorId] = useState("Eng. Sama");
   const [correctedLabel, setCorrectedLabel] = useState("");
@@ -523,8 +523,8 @@ export function ScreenECVInspector({ tenantId }: { tenantId: string }) {
           <label className="block text-xs text-slate-400">Decision Threshold: {threshold.toFixed(2)}</label>
           <input
             type="range"
-            min={0.05}
-            max={0.95}
+            min={0.1}
+            max={5.0}
             step={0.05}
             value={threshold}
             onChange={(e) => setThreshold(Number(e.target.value))}
@@ -536,9 +536,15 @@ export function ScreenECVInspector({ tenantId }: { tenantId: string }) {
           <input
             type="file"
             accept="image/*"
-            onChange={(e) => setFile(e.target.files?.[0] || null)}
+            onChange={(e) => {
+              setFile(e.target.files?.[0] || null);
+              setResult(null);
+              setSaveBanner(null);
+              setErr(null);
+            }}
             className="mt-1 block w-full text-xs text-slate-300 file:mr-2 file:rounded-lg file:border-0 file:bg-slate-800 file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-sky-300"
           />
+          {file && <div className="mt-1 truncate text-[11px] text-slate-400">Selected: {file.name}</div>}
         </div>
       </div>
 
@@ -554,11 +560,23 @@ export function ScreenECVInspector({ tenantId }: { tenantId: string }) {
 
       {result && (
         <div className="space-y-6">
+          {result.domain_mismatch && (
+            <div className="flex items-start gap-2.5 rounded-xl border border-amber-500/40 bg-amber-500/10 p-3.5 text-xs text-amber-200">
+              <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-400" />
+              <span>{result.domain_note}</span>
+            </div>
+          )}
           <div className="grid gap-4 sm:grid-cols-4">
-            <StatCard label="Anomaly Score" value={result.anomaly_score.toFixed(3)} sub={`Threshold ${result.threshold}`} color="sky" />
+            <StatCard
+              label="Anomaly Score"
+              value={result.anomaly_score.toFixed(3)}
+              sub={`UI Thr ${result.threshold} · Calibrated ${result.calibrated_threshold ?? result.threshold}`}
+              color="sky"
+            />
             <StatCard
               label="Decision"
               value={result.is_anomalous ? "ANOMALOUS" : "NORMAL"}
+              sub={result.filename ? `File: ${result.filename}` : undefined}
               color={result.is_anomalous ? "rose" : "emerald"}
             />
             <StatCard

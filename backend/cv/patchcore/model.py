@@ -41,6 +41,8 @@ def greedy_coreset_subsample(
     coreset_ratio: float,
     proj_dim: int = 128,
     seed: int = 42,
+    max_candidates: int = 40000,
+    max_coreset: int = 4000,
 ) -> torch.Tensor:
     """Greedy k-center coreset subsampling into a compact memory bank (1%-10% default)."""
     if not (0.0 < coreset_ratio <= 1.0):
@@ -50,11 +52,15 @@ def greedy_coreset_subsample(
     if n_total == 0:
         raise ValueError("Cannot build PatchCore memory bank from zero patch embeddings.")
 
-    n_select = max(1, int(round(n_total * coreset_ratio)))
+    rng = np.random.default_rng(seed)
+    if n_total > max_candidates:
+        keep_idx = torch.from_numpy(rng.choice(n_total, size=max_candidates, replace=False)).long()
+        embeddings = embeddings[keep_idx]
+        n_total = max_candidates
+
+    n_select = min(max_coreset, max(1, int(round(n_total * coreset_ratio))))
     if n_select >= n_total:
         return embeddings.clone()
-
-    rng = np.random.default_rng(seed)
     feat_dim = embeddings.shape[1]
 
     # Johnson-Lindenstrauss projection accelerates greedy k-center distance updates on CPU
@@ -346,6 +352,7 @@ class PatchCoreModel:
         out.mkdir(parents=True, exist_ok=True)
         torch.save(self.memory_bank, out / "memory_bank.pt")
         meta = {
+            "pretrained": bool(self.config.pretrained),
             "threshold": float(self.threshold),
             "spatial_shape": list(self.spatial_shape),
             "coreset_ratio": float(self.config.coreset_ratio),
@@ -359,12 +366,13 @@ class PatchCoreModel:
         return out
 
     @classmethod
-    def load(cls, model_dir: str | Path, pretrained: bool = False, device: str = "cpu") -> "PatchCoreModel":
+    def load(cls, model_dir: str | Path, pretrained: Optional[bool] = None, device: str = "cpu") -> "PatchCoreModel":
         """Load saved PatchCore memory bank and threshold."""
         src = Path(model_dir)
         meta = json.loads((src / "patchcore_meta.json").read_text(encoding="utf-8"))
+        use_pretrained = bool(meta.get("pretrained", True)) if pretrained is None else bool(pretrained)
         cfg = PatchCoreConfig(
-            pretrained=pretrained,
+            pretrained=use_pretrained,
             coreset_ratio=meta["coreset_ratio"],
             coreset_proj_dim=meta["coreset_proj_dim"],
             neighborhood_kernel=meta["neighborhood_kernel"],

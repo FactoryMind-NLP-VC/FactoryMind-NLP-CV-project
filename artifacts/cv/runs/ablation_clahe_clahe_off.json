@@ -26,24 +26,24 @@
     "run_name": "ablation_clahe_clahe_off"
   },
   "summary": {
-    "train_loss": 1.9324244260787964,
+    "train_loss": 1.932424545288086,
     "train_macro_f1": 0.26666666666666666,
-    "val_loss": 1.154409408569336,
+    "val_loss": 1.1544142961502075,
     "val_macro_f1": 0.16666666666666666
   },
   "history": [
     {
       "step": 1,
-      "train_loss": 2.2264339923858643,
+      "train_loss": 2.226433753967285,
       "train_macro_f1": 0.4000000000000001,
       "val_loss": 1.1097791194915771,
       "val_macro_f1": 0.16666666666666666
     },
     {
       "step": 2,
-      "train_loss": 1.9324244260787964,
+      "train_loss": 1.932424545288086,
       "train_macro_f1": 0.26666666666666666,
-      "val_loss": 1.154409408569336,
+      "val_loss": 1.1544142961502075,
       "val_macro_f1": 0.16666666666666666
     }
   ]

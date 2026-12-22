@@ -1,5 +1,6 @@
 {
-  "threshold": 3.7229933738708496,
+  "pretrained": true,
+  "threshold": 2.3312771320343018,
   "spatial_shape": [
     28,
     28

@@ -1,0 +1,37 @@
+{
+  "agent": {
+    "normal_case": {
+      "id": "INV-3FA55B",
+      "status": "completed",
+      "audit_steps": 5,
+      "finding": "Reject rate on CAP-01 reached 2.61% (baseline 2.0%).",
+      "confidence_band": "high"
+    },
+    "abstain_case": {
+      "id": "INV-AB01BC",
+      "status": "abstained",
+      "finding": "cannot determine",
+      "reason": "mismatched_join"
+    }
+  },
+  "guardrails": {
+    "blocked_unlisted_tool": true,
+    "injection_flagged": true,
+    "injection_redacted": true,
+    "mismatched_join_blocked": true
+  },
+  "api": {
+    "health_status": 200,
+    "overview_status": 200,
+    "nlp_status": 200,
+    "nlp_linked_asset": "CAP-01",
+    "nlp_predicted_cause": "cap_misalignment",
+    "rag_status": 200,
+    "rag_hits_count": 3,
+    "create_inv_status": 200,
+    "review_status": 200,
+    "export_pdf_status": 200,
+    "export_pdf_bytes": 1685,
+    "export_pdf_path": "artifacts/external_eval/sample_investigation.pdf"
+  }
+}

@@ -11,8 +11,8 @@
   "backend": "timm",
   "seed": 42,
   "metrics": {
-    "best_val_macro_f1": 0.16666666666666666,
-    "best_epoch": 1,
+    "best_val_macro_f1": 0.24537037037037035,
+    "best_epoch": 9,
     "stage1_trainable_params": 7686,
     "stage2_trainable_params": 3163426,
     "backend": "timm"

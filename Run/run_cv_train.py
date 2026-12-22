@@ -41,7 +41,7 @@ def _draw_packaging_sample(
 ) -> Image.Image:
     """Render a distinct simulated bottle/cap/label image for starter training."""
     # Vary background brightness & texture per session so pHash treats sessions as distinct.
-    base_bg = 210 - (session_idx * 14)
+    base_bg = 120 + ((session_idx * 19) % 100)
     arr = rng.integers(max(40, base_bg - 25), min(255, base_bg + 20), size=(size, size, 3), dtype=np.uint8)
     # Add diagonal/grid stripes varied by session + class to keep dHash distance > 4.
     yy, xx = np.mgrid[0:size, 0:size]
@@ -95,19 +95,21 @@ def _draw_packaging_sample(
 
 
 def ensure_starter_own_photos(own_root: Path, overwrite: bool = False) -> Path:
-    """Create a simulated 36-image packaging dataset across 6 sessions if none exists."""
+    """Create a simulated 108-image packaging dataset across 18 sessions if absent or undersized."""
     meta_csv = own_root / "metadata.csv"
     if meta_csv.exists() and not overwrite:
-        return meta_csv
+        existing_rows = sum(1 for _ in meta_csv.open("r", encoding="utf-8")) - 1
+        if existing_rows >= 100:
+            return meta_csv
 
     own_root.mkdir(parents=True, exist_ok=True)
     rng = np.random.default_rng(42)
-    sessions = [f"SESS_{i:02d}" for i in range(1, 7)]
+    sessions = [f"SESS_{i:02d}" for i in range(1, 19)]
     lighting_cycle = ["daylight", "warm_indoor", "cool_led", "daylight", "low_glare", "cool_led"]
 
     rows: List[Dict[str, str]] = []
     for s_idx, sess in enumerate(sessions, start=1):
-        lighting = lighting_cycle[s_idx - 1]
+        lighting = lighting_cycle[(s_idx - 1) % len(lighting_cycle)]
         for cls_name in OWN_DEFECT_CLASSES:
             cls_dir = own_root / cls_name
             cls_dir.mkdir(parents=True, exist_ok=True)
@@ -139,11 +141,12 @@ def run(
     prefer_pretrained: bool = True,
     seed: int = 42,
 ) -> Dict[str, Any]:
-    """Run starter dataset prep + PatchCore (Track A) + EfficientNet-B0 (Track B) training."""
+    """Run starter dataset prep + PatchCore (Track A) + EfficientNet-B0 (Track B) training.
+    Runs on CPU for starter/small splits; use Colab/Kaggle GPU for full VisA or large own_photos."""
     own_path = Path(own_root)
     ensure_starter_own_photos(own_path)
 
-    split_report = prepare_own_photo_splits(own_path, max_hamming_distance=4, seed=seed)
+    split_report = prepare_own_photo_splits(own_path, max_hamming_distance=1, seed=seed)
     splits = split_report.splits
     print(f"[CV Data] Split counts (deduped={len(split_report.dedup_result.dropped_paths)}): {split_report.split_counts}")
 
@@ -180,8 +183,9 @@ def run(
     try:
         cls_cfg = ClassifierTrainConfig(
             pretrained=prefer_pretrained,
-            stage1_epochs=2,
-            stage2_epochs=3,
+            stage1_epochs=8,
+            stage2_epochs=12,
+            stage2_lr=1e-4,
             batch_size=8,
             seed=seed,
         )

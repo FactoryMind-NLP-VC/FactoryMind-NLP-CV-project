@@ -174,6 +174,7 @@ def health():
             "patchcore": pc_ready,
             "efficientnet_b0": cls_ready,
         },
+        "cv_model_status": "verified_checkpoints_ready" if (pc_ready and cls_ready) else "untrained_placeholder_fallback",
         "modules": {
             "member1_cv": "connected",
             "member2_ts_db": "connected",
@@ -299,15 +300,25 @@ async def create_upload(
     tenant_id: str = Depends(get_tenant),
     conn=Depends(get_conn),
 ):
-    if kind not in ("quality_events", "signals"):
-        raise HTTPException(422, "kind must be quality_events or signals")
+    allowed_kinds = {
+        "quality_events": (".csv",),
+        "signals": (".csv",),
+        "image_zip": (".zip",),
+        "sop_pdf": (".pdf",),
+    }
+    if kind not in allowed_kinds:
+        raise HTTPException(422, f"kind must be one of {sorted(allowed_kinds)}")
+    fname = (file.filename or "").lower()
+    ext = Path(fname).suffix
+    if ext not in allowed_kinds[kind]:
+        raise HTTPException(422, f"Invalid file extension '{ext}' for kind='{kind}'")
     data = await file.read()
     if len(data) > MAX_BYTES:
         raise HTTPException(413, "file too large")
     uid = f"UPL-{uuid.uuid4().hex[:10]}"
     d = os.getenv("FM_UPLOAD_DIR", "uploads")
     os.makedirs(d, exist_ok=True)
-    path = os.path.join(d, f"{uid}.csv")
+    path = os.path.join(d, f"{uid}{ext}")
     with open(path, "wb") as fh:
         fh.write(data)
     sha = hashlib.sha256(data).hexdigest()
@@ -325,6 +336,23 @@ class IngestionIn(BaseModel):
 
 @app.post("/v1/ingestions")
 def create_ingestion(body: IngestionIn, tenant_id: str = Depends(get_tenant), conn=Depends(get_conn)):
+    up = conn.execute(
+        "SELECT * FROM upload WHERE upload_id=? AND tenant_id=?",
+        (body.upload_id, tenant_id),
+    ).fetchone()
+    if up is None:
+        raise HTTPException(404, "upload not found for this tenant")
+    if up["kind"] == "sop_pdf":
+        from backend.nlp.normalize_ar import extract_pdf_text
+
+        pages = extract_pdf_text(Path(up["path"]))
+        return {"upload_id": body.upload_id, "kind": "sop_pdf", "status": "done", "pages_extracted": len(pages)}
+    if up["kind"] == "image_zip":
+        import zipfile
+
+        with zipfile.ZipFile(up["path"], "r") as zf:
+            img_names = [n for n in zf.namelist() if n.lower().endswith((".png", ".jpg", ".jpeg"))]
+        return {"upload_id": body.upload_id, "kind": "image_zip", "status": "done", "images_found": len(img_names)}
     try:
         return ingest.ingest_csv(conn, body.upload_id, tenant_id)
     except ingest.IngestError as e:
@@ -422,13 +450,24 @@ async def vision_inspect(
         correction_notes=correction_notes,
     )
     saved_path = str(save_image_evidence(ev)) if save_evidence else None
+    calibrated_thr = round(float(svc.default_threshold), 4)
+    domain_mismatch = bool(res.anomaly_score > max(calibrated_thr * 1.5, 3.5))
     return {
         "evidence_id": ev.evidence_id,
+        "filename": res.filename,
         "anomaly_score": round(float(res.anomaly_score), 4),
         "threshold": round(float(res.threshold), 4),
+        "calibrated_threshold": calibrated_thr,
         "is_anomalous": bool(res.is_anomalous),
         "predicted_defect": res.predicted_defect,
         "final_defect_label": ev.metadata.get("final_defect_label", res.predicted_defect),
+        "classifier_domain": "packaging_bottles_6class",
+        "domain_mismatch": domain_mismatch,
+        "domain_note": (
+            "Out-of-domain warning: anomaly score is far above calibrated baseline, or image differs from the 6 simulated bottle-packaging classes."
+            if domain_mismatch
+            else "EfficientNet-B0 is scoped to 6 simulated bottle-packaging classes (normal, cap_tilted, label_skewed_wrinkled, dent, low_fill, missing_seal)."
+        ),
         "operator_corrected": bool(ev.metadata.get("operator_corrected", False)),
         "operator_id": ev.metadata.get("operator_id"),
         "class_probabilities": {k: round(float(v), 4) for k, v in res.class_probabilities.items()},
@@ -591,6 +630,10 @@ def review_investigation(
         raise HTTPException(status_code=403, detail="Cross-tenant review forbidden")
     inv.human_review = req.decision
     inv.reviewer = req.reviewer
+    if req.decision == "approved":
+        from backend.agent.tools import save_confirmed_incident
+
+        save_confirmed_incident(inv)
     return inv
 
 

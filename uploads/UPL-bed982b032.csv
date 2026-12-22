@@ -1,0 +1,2 @@
+tenant_id,line_id,asset_id,batch_id,timestamp_utc,sku,shift,produced,rejected
+tenant_demo,LINE-1,CAP-01,BATCH-205,2026-12-22T00:00:00Z,SKU-A,S1,300,18

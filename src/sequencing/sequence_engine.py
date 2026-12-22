@@ -1,7 +1,63 @@
+from collections import Counter
 import numpy as np
-from tensorflow.keras.preprocessing.text import Tokenizer
-from tensorflow.keras.preprocessing.sequence import pad_sequences
 from sklearn.preprocessing import LabelEncoder
+
+try:
+    from tensorflow.keras.preprocessing.text import Tokenizer
+    from tensorflow.keras.preprocessing.sequence import pad_sequences
+except Exception:
+    class Tokenizer:  # type: ignore[no-redef]
+        def __init__(self, oov_token="<OOV>", lower=True):
+            self.oov_token = oov_token
+            self.lower = lower
+            self.word_counts = Counter()
+            self.word_index = {}
+
+        def fit_on_texts(self, texts):
+            for item in texts:
+                toks = item if isinstance(item, (list, tuple)) else str(item).split()
+                for tok in toks:
+                    w = str(tok).lower() if self.lower else str(tok)
+                    self.word_counts[w] += 1
+            self.word_index = {}
+            idx = 1
+            if self.oov_token is not None:
+                self.word_index[self.oov_token] = idx
+                idx += 1
+            for w, _ in self.word_counts.most_common():
+                if w not in self.word_index:
+                    self.word_index[w] = idx
+                    idx += 1
+
+        def texts_to_sequences(self, texts):
+            oov_idx = self.word_index.get(self.oov_token)
+            out = []
+            for item in texts:
+                toks = item if isinstance(item, (list, tuple)) else str(item).split()
+                seq = []
+                for tok in toks:
+                    w = str(tok).lower() if self.lower else str(tok)
+                    if w in self.word_index:
+                        seq.append(self.word_index[w])
+                    elif oov_idx is not None:
+                        seq.append(oov_idx)
+                out.append(seq)
+            return out
+
+    def pad_sequences(sequences, maxlen=None, dtype="int32", padding="pre", truncating="pre", value=0):  # type: ignore[no-redef]
+        seqs = list(sequences)
+        if maxlen is None:
+            maxlen = max((len(s) for s in seqs), default=0)
+        arr = np.full((len(seqs), maxlen), value, dtype=dtype)
+        for i, s in enumerate(seqs):
+            if not s:
+                continue
+            trunc = s[-maxlen:] if truncating == "pre" else s[:maxlen]
+            if padding == "post":
+                arr[i, : len(trunc)] = trunc
+            else:
+                arr[i, -len(trunc) :] = trunc
+        return arr
 
 def step1_receive_tokens(token_lists, labels):
     """
