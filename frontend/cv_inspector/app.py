@@ -273,7 +273,23 @@ def _inject_custom_css() -> None:
 
 
 def _generate_demo_samples() -> List[Tuple[str, np.ndarray, int]]:
-    """Generate synthetic packaging inspection images for immediate UI testing."""
+    """Load held-out test demo_images/ if present, else fall back to synthetic packaging samples."""
+    demo_dir = resolve_repo_path("demo_images")
+    manifest_path = demo_dir / "manifest.json"
+    if manifest_path.exists():
+        import json
+
+        records = json.loads(manifest_path.read_text(encoding="utf-8"))
+        loaded: List[Tuple[str, np.ndarray, int]] = []
+        for rec in records:
+            img_p = demo_dir / rec["filename"]
+            if img_p.exists():
+                with Image.open(img_p) as pil:
+                    arr = np.asarray(pil.convert("RGB"), dtype=np.uint8)
+                loaded.append((rec["filename"], arr, int(bool(rec.get("is_anomaly", False)))))
+        if loaded:
+            return loaded
+
     rng = np.random.default_rng(42)
     samples: List[Tuple[str, np.ndarray, int]] = []
     for idx in range(6):
@@ -758,7 +774,7 @@ def main() -> None:
             unsafe_allow_html=True,
         )
 
-        label_options = list(OWN_DEFECT_CLASSES)
+        label_options = list(getattr(service, "class_names", OWN_DEFECT_CLASSES))
         default_idx = (
             label_options.index(selected.predicted_defect)
             if selected.predicted_defect in label_options

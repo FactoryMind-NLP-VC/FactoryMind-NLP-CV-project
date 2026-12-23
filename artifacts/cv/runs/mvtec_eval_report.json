@@ -1,0 +1,169 @@
+{
+  "dataset": "mvtec_ad",
+  "license": "CC BY-NC-SA 4.0 (academic_benchmark_only=true, commercial_allowed=false)",
+  "categories": [
+    "bottle",
+    "tile"
+  ],
+  "class_names": [
+    "normal",
+    "bottle/broken_large",
+    "bottle/broken_small",
+    "bottle/contamination",
+    "tile/crack",
+    "tile/glue_strip",
+    "tile/gray_stroke",
+    "tile/oil",
+    "tile/rough"
+  ],
+  "splits": {
+    "pc_train_normal": 100,
+    "pc_val_normal": 20,
+    "cls_train": 141,
+    "cls_val": 30,
+    "heldout_test": 60,
+    "full_test": 200
+  },
+  "leakage_checks": {
+    "official_train_vs_test": {
+      "train_count": 439,
+      "test_count": 200,
+      "path_overlap": 0,
+      "sha_overlap": 0,
+      "phash_overlap": 0
+    },
+    "cls_train_vs_heldout_test": {
+      "train_count": 141,
+      "test_count": 60,
+      "path_overlap": 0,
+      "sha_overlap": 0,
+      "phash_overlap": 0
+    },
+    "cls_val_vs_heldout_test": {
+      "train_count": 30,
+      "test_count": 60,
+      "path_overlap": 0,
+      "sha_overlap": 0,
+      "phash_overlap": 0
+    }
+  },
+  "patchcore_heldout_test": {
+    "n_samples": 60,
+    "threshold": 2.0069233536720277,
+    "image_auroc": 0.9829545454545454,
+    "image_pr_auc": 0.9951298701298701,
+    "pixel_auroc": 0.9569945686257696,
+    "precision_at_thr": 0.9555555555555556,
+    "recall_at_thr": 0.9772727272727273,
+    "f1_at_thr": 0.9662921348314608,
+    "tp": 43,
+    "fp": 2,
+    "fn": 1,
+    "tn": 14
+  },
+  "patchcore_full_test": {
+    "n_samples": 200,
+    "threshold": 2.0069233536720277,
+    "image_auroc": 0.9937106918238994,
+    "image_pr_auc": 0.9980399823173329,
+    "pixel_auroc": 0.9584925797854111,
+    "precision_at_thr": 0.9415584415584416,
+    "recall_at_thr": 0.9863945578231292,
+    "f1_at_thr": 0.9634551495016611,
+    "tp": 145,
+    "fp": 9,
+    "fn": 2,
+    "tn": 44
+  },
+  "efficientnet_heldout_test": {
+    "accuracy": 0.45,
+    "macro_f1": 0.47206941206941205,
+    "per_class": {
+      "normal": {
+        "precision": 0.3333333333333333,
+        "recall": 0.1875,
+        "f1": 0.24,
+        "support": 16
+      },
+      "bottle/broken_large": {
+        "precision": 0.7142857142857143,
+        "recall": 0.8333333333333334,
+        "f1": 0.7692307692307693,
+        "support": 6
+      },
+      "bottle/broken_small": {
+        "precision": 1.0,
+        "recall": 0.5714285714285714,
+        "f1": 0.7272727272727273,
+        "support": 7
+      },
+      "bottle/contamination": {
+        "precision": 1.0,
+        "recall": 0.3333333333333333,
+        "f1": 0.5,
+        "support": 6
+      },
+      "tile/crack": {
+        "precision": 0.5,
+        "recall": 0.6,
+        "f1": 0.5454545454545454,
+        "support": 5
+      },
+      "tile/glue_strip": {
+        "precision": 0.5,
+        "recall": 0.4,
+        "f1": 0.4444444444444444,
+        "support": 5
+      },
+      "tile/gray_stroke": {
+        "precision": 0.2,
+        "recall": 0.2,
+        "f1": 0.2,
+        "support": 5
+      },
+      "tile/oil": {
+        "precision": 0.38461538461538464,
+        "recall": 1.0,
+        "f1": 0.5555555555555556,
+        "support": 5
+      },
+      "tile/rough": {
+        "precision": 0.2,
+        "recall": 0.4,
+        "f1": 0.26666666666666666,
+        "support": 5
+      }
+    },
+    "best_val_macro_f1": 0.7087301587301587,
+    "best_epoch": 10
+  },
+  "classical_heldout_test": {
+    "anomaly_image_auroc": 0.5326704545454546,
+    "anomaly_image_pr_auc": 0.7881724996375239,
+    "classifier_accuracy": 0.36666666666666664,
+    "classifier_macro_f1": 0.36269515272072816
+  },
+  "cpu_latency_ms": {
+    "patchcore": {
+      "mean_ms": 253.48261250019277,
+      "median_ms": 256.0789500003011,
+      "p95_ms": 265.12445500056856,
+      "min_ms": 234.32769999999437,
+      "max_ms": 265.3585000007297,
+      "throughput_fps": 3.9450437650797037
+    },
+    "efficientnet_b0": {
+      "mean_ms": 41.66217500005587,
+      "median_ms": 41.26140000016676,
+      "p95_ms": 47.63712000017222,
+      "min_ms": 34.92459999961284,
+      "max_ms": 49.04230000011012,
+      "throughput_fps": 24.002587478898043
+    }
+  },
+  "demo_images_exported": 10,
+  "checkpoints": {
+    "patchcore_dir": "D:\\Users\\Administrator\\Downloads\\FactoryMind-NLP-CV-project\\models\\cv\\patchcore",
+    "classifier_dir": "D:\\Users\\Administrator\\Downloads\\FactoryMind-NLP-CV-project\\models\\cv\\classifier"
+  }
+}

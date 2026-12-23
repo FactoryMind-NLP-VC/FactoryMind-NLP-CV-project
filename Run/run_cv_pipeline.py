@@ -15,7 +15,7 @@ from typing import List
 
 from backend.cv.classifier.train import ClassifierTrainConfig, train_efficientnet_classifier
 from backend.cv.config import CVConfig, resolve_repo_path, set_seed
-from backend.cv.datasets.mvtec import load_mvtec_dataset
+from backend.cv.datasets.mvtec import load_mvtec_dataset, resolve_mvtec_root
 from backend.cv.datasets.own_photos import prepare_own_photo_splits
 from backend.cv.datasets.visa import load_visa_dataset
 from backend.cv.eval.ablations import (
@@ -37,7 +37,7 @@ def main() -> None:
     parser.add_argument("--dataset", choices=["visa", "mvtec_ad", "own_photos"], default="visa")
     parser.add_argument("--categories", nargs="*", default=None)
     parser.add_argument("--visa-dir", default="data/raw/visa")
-    parser.add_argument("--mvtec-dir", default="data/raw/mvtec_ad")
+    parser.add_argument("--mvtec-dir", default=None, help="MVTec AD root (defaults to MVTEC_AD_DIR env var or data/raw/mvtec_ad).")
     parser.add_argument("--own-dir", default="data/raw/own_photos")
     parser.add_argument("--max-train-images", type=int, default=150, help="Cap normal train images on CPU (0 = all).")
     parser.add_argument("--max-val-images", type=int, default=100, help="Cap val/calibration images on CPU (0 = all).")
@@ -65,13 +65,14 @@ def main() -> None:
             train_samples = load_visa_dataset(visa_root=visa_root, categories=cats, split="train")
             test_samples = load_visa_dataset(visa_root=visa_root, categories=cats, split="test")
         elif args.dataset == "mvtec_ad":
-            mvtec_root = resolve_repo_path(args.mvtec_dir)
+            mvtec_root = resolve_mvtec_root(args.mvtec_dir)
             if not mvtec_root.exists():
                 raise FileNotFoundError(
-                    f"MVTec AD dataset not found at {mvtec_root}. Download MVTec AD there (academic only) or use '--dataset own_photos'."
+                    f"MVTec AD dataset not found at {mvtec_root}. Set MVTEC_AD_DIR or pass --mvtec-dir (academic only)."
                 )
-            train_samples = load_mvtec_dataset(mvtec_root=mvtec_root, split="train", academic_benchmark=True)
-            test_samples = load_mvtec_dataset(mvtec_root=mvtec_root, split="test", academic_benchmark=True)
+            cats = None if (args.categories and "all" in args.categories) else args.categories
+            train_samples = load_mvtec_dataset(mvtec_root=mvtec_root, categories=cats, split="train", academic_benchmark=True)
+            test_samples = load_mvtec_dataset(mvtec_root=mvtec_root, categories=cats, split="test", academic_benchmark=True)
         else:
             report = prepare_own_photo_splits(own_root=resolve_repo_path(args.own_dir), seed=args.seed)
             train_samples = report.splits["train"]

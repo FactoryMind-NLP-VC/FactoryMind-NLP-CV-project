@@ -449,7 +449,7 @@ export function ScreenBTimeline({ tenantId }: { tenantId: string }) {
 export function ScreenECVInspector({ tenantId }: { tenantId: string }) {
   const [assetId, setAssetId] = useState("CAP-01");
   const [batchId, setBatchId] = useState("BATCH-205");
-  const [threshold, setThreshold] = useState(2.5);
+  const [threshold, setThreshold] = useState(2.01);
   const [file, setFile] = useState<File | null>(null);
   const [operatorId, setOperatorId] = useState("Eng. Sama");
   const [correctedLabel, setCorrectedLabel] = useState("");
@@ -643,7 +643,10 @@ export function ScreenECVInspector({ tenantId }: { tenantId: string }) {
                   className="rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-white"
                 >
                   <option value="">Keep predicted ({result.predicted_defect})</option>
-                  {DEFECT_CLASSES.map((c) => (
+                  {(Object.keys(result.class_probabilities || {}).length
+                    ? Object.keys(result.class_probabilities)
+                    : DEFECT_CLASSES
+                  ).map((c) => (
                     <option key={c} value={c}>{c}</option>
                   ))}
                 </select>

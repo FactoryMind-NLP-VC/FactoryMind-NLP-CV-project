@@ -34,9 +34,11 @@ export function ScreenCDossier({ tenantId }: { tenantId: string }) {
   const [assetId, setAssetId] = useState("CAP-01");
   const [batchId, setBatchId] = useState("BATCH-205");
   const [dossier, setDossier] = useState<any>(null);
+  const [loading, setLoading] = useState(false);
   const [err, setErr] = useState<string | null>(null);
 
   const load = async () => {
+    setLoading(true);
     setErr(null);
     try {
       const qs = new URLSearchParams({ asset_id: assetId, batch_id: batchId });
@@ -44,12 +46,10 @@ export function ScreenCDossier({ tenantId }: { tenantId: string }) {
       setDossier(res);
     } catch (e: any) {
       setErr(e.message);
+    } finally {
+      setLoading(false);
     }
   };
-
-  useEffect(() => {
-    load();
-  }, [tenantId, assetId]);
 
   const joinQ = dossier?.join_status?.overall_quality || "unknown";
 
@@ -84,9 +84,10 @@ export function ScreenCDossier({ tenantId }: { tenantId: string }) {
         </div>
         <button
           onClick={load}
-          className="rounded-lg bg-sky-500 px-4 py-2 text-sm font-semibold text-slate-950 hover:bg-sky-400"
+          disabled={loading}
+          className="rounded-lg bg-sky-500 px-4 py-2 text-sm font-semibold text-slate-950 hover:bg-sky-400 disabled:opacity-40"
         >
-          Load Evidence Packet
+          {loading ? "Loading..." : "Load Evidence Packet"}
         </button>
         {dossier && (
           <span
@@ -167,17 +168,19 @@ export function ScreenDAskChat({
     try {
       const res = await apiRequest<any>("/investigations", tenantId, {
         method: "POST",
+        timeoutMs: 90000,
         body: JSON.stringify({ question, tenant_id: tenantId, asset_id: assetId, batch_id: "BATCH-205" }),
       });
       setInv(res);
       onCreated?.(res.id);
       const ragRes = await apiRequest<any>("/rag/search", tenantId, {
         method: "POST",
+        timeoutMs: 30000,
         body: JSON.stringify({ query: question, top_k: 3 }),
       });
       setSopHits(ragRes.hits || []);
     } catch (e: any) {
-      setErr(e.message);
+      setErr(e?.message || "Investigation request failed.");
     } finally {
       setBusy(false);
     }
@@ -332,6 +335,7 @@ export function ScreenDAskChat({
 export function ScreenFNLPWorkbench({ tenantId }: { tenantId: string }) {
   const [text, setText] = useState("مَكِينَة الغَطَا ١ فيها حرارة ٦٥ °C — makina Capper 1 feeha ghata mayel");
   const [res, setRes] = useState<any>(null);
+  const [loading, setLoading] = useState(false);
   const [err, setErr] = useState<string | null>(null);
 
   const samples = [
@@ -342,6 +346,7 @@ export function ScreenFNLPWorkbench({ tenantId }: { tenantId: string }) {
 
   const analyze = async (input?: string) => {
     const target = input ?? text;
+    setLoading(true);
     setErr(null);
     try {
       const out = await apiRequest("/nlp/analyze", tenantId, {
@@ -351,12 +356,10 @@ export function ScreenFNLPWorkbench({ tenantId }: { tenantId: string }) {
       setRes(out);
     } catch (e: any) {
       setErr(e.message);
+    } finally {
+      setLoading(false);
     }
   };
-
-  useEffect(() => {
-    analyze();
-  }, []);
 
   return (
     <div className="space-y-6">
@@ -373,7 +376,6 @@ export function ScreenFNLPWorkbench({ tenantId }: { tenantId: string }) {
               key={i}
               onClick={() => {
                 setText(s);
-                analyze(s);
               }}
               className="rounded-full border border-slate-700 bg-slate-900 px-3 py-1 text-xs text-slate-300 hover:border-sky-500/50 hover:text-sky-300"
             >
@@ -389,9 +391,10 @@ export function ScreenFNLPWorkbench({ tenantId }: { tenantId: string }) {
         />
         <button
           onClick={() => analyze()}
-          className="mt-3 inline-flex items-center gap-2 rounded-xl bg-sky-500 px-4 py-2 text-sm font-semibold text-slate-950 hover:bg-sky-400"
+          disabled={loading || !text.trim()}
+          className="mt-3 inline-flex items-center gap-2 rounded-xl bg-sky-500 px-4 py-2 text-sm font-semibold text-slate-950 hover:bg-sky-400 disabled:opacity-40"
         >
-          <Search className="h-4 w-4" /> Analyze Ticket Text
+          <Search className="h-4 w-4" /> {loading ? "Analyzing..." : "Analyze Ticket Text"}
         </button>
       </div>
 

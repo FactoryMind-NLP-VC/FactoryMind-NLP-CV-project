@@ -461,12 +461,12 @@ async def vision_inspect(
         "is_anomalous": bool(res.is_anomalous),
         "predicted_defect": res.predicted_defect,
         "final_defect_label": ev.metadata.get("final_defect_label", res.predicted_defect),
-        "classifier_domain": "packaging_bottles_6class",
+        "classifier_domain": "mvtec_ad_bottle_tile_9class",
         "domain_mismatch": domain_mismatch,
         "domain_note": (
-            "Out-of-domain warning: anomaly score is far above calibrated baseline, or image differs from the 6 simulated bottle-packaging classes."
+            f"Out-of-domain warning: anomaly score is far above calibrated baseline ({calibrated_thr}), or image differs from the {len(svc.class_names)} MVTec AD classes."
             if domain_mismatch
-            else "EfficientNet-B0 is scoped to 6 simulated bottle-packaging classes (normal, cap_tilted, label_skewed_wrinkled, dent, low_fill, missing_seal)."
+            else f"EfficientNet-B0 is scoped to {len(svc.class_names)} MVTec AD bottle & tile classes ({', '.join(svc.class_names)})."
         ),
         "operator_corrected": bool(ev.metadata.get("operator_corrected", False)),
         "operator_id": ev.metadata.get("operator_id"),
